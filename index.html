@@ -498,8 +498,34 @@ button { font-family: inherit; }
   flex-shrink: 0;
 }
 .send-btn:disabled { opacity: 0.55; cursor: default; }
+.send-btn.invite-blue { background: #2563EB; color: #FFFFFF; }
 .send-btn.wide { width: 100%; }
 .send-btn.sm { min-width: 44px; padding: 0 10px; }
+.invite-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 10px;
+  margin-bottom: 5px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1D4ED8;
+}
+.invite-mode-bar.hidden { display: none; }
+.invite-cancel-btn {
+  border: 1px solid #93C5FD;
+  background: #FFFFFF;
+  color: #1D4ED8;
+  border-radius: 6px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
 .btn-soft {
   border: 1px solid var(--line);
   background: var(--surface-2);
@@ -1260,6 +1286,10 @@ div.room-item { cursor: pointer; }
         <button type="button" class="chip" data-target="pickle">@피클</button>
         <button type="button" class="chip" data-target="none">사람끼리만</button>
       </div>
+      <div class="invite-mode-bar hidden" id="inviteModeBar">
+        <span>초대글 작성 중 · 수정·삭제 가능</span>
+        <button type="button" class="invite-cancel-btn" id="inviteCancelBtn">취소</button>
+      </div>
       <div class="input-row">
         <button type="button" class="plus-btn" id="plusBtn" title="첨부·초대">+</button>
         <textarea class="input-box" id="msgInput" rows="1" placeholder="메시지 입력"></textarea>
@@ -1695,6 +1725,9 @@ div.room-item { cursor: pointer; }
   var masterKey = '';
   var mentionTarget = 'all';
   var sending = false;
+  var inviteMode = false;
+  var savedDraft = '';
+  var invitePicked = false;
   var pollTimer = null;
   var pollBusy = false;
   var lastMsgId = 0;
@@ -1905,6 +1938,7 @@ div.room-item { cursor: pointer; }
     confirmState = null; radioState = null; entryState = null; viewerMeta = null;
   }
   function goHome() {
+    if (typeof exitInviteMode === 'function') exitInviteMode(false);
     resetLayersAndHistory(location.pathname);
     if (!chatScreen.classList.contains('hidden')) { closeChat(); }
     closeAllBackdrops();
@@ -3392,21 +3426,76 @@ div.room-item { cursor: pointer; }
     msgInput.style.height = Math.min(msgInput.scrollHeight, 100) + 'px';
   }
 
+  function enterInviteMode() {
+    if (!room) return;
+    if (!inviteMode) {
+      savedDraft = msgInput.value || '';
+    }
+    inviteMode = true;
+    invitePicked = false;
+    msgInput.value = buildInviteText();
+    msgInput.readOnly = false;
+    msgInput.disabled = false;
+    autoGrowInput();
+    $('sendBtn').classList.add('invite-blue');
+    $('sendBtn').textContent = '전송';
+    $('inviteModeBar').classList.remove('hidden');
+  }
+
+  function exitInviteMode(restoreDraft) {
+    if (!inviteMode && !savedDraft) {
+      $('sendBtn').classList.remove('invite-blue');
+      $('sendBtn').textContent = '전송';
+      $('inviteModeBar').classList.add('hidden');
+      return;
+    }
+    inviteMode = false;
+    invitePicked = false;
+    $('sendBtn').classList.remove('invite-blue');
+    $('sendBtn').textContent = '전송';
+    $('inviteModeBar').classList.add('hidden');
+    if (restoreDraft) {
+      msgInput.value = savedDraft || '';
+      autoGrowInput();
+    }
+    savedDraft = '';
+  }
+
   function fillInviteInput() {
     if (!room) return;
+    if (!inviteMode) {
+      savedDraft = msgInput.value || '';
+    }
+    inviteMode = true;
+    invitePicked = true;
     msgInput.value = buildInviteText();
+    msgInput.readOnly = false;
+    msgInput.disabled = false;
     autoGrowInput();
+    $('sendBtn').classList.add('invite-blue');
+    $('sendBtn').textContent = '전송';
+    $('inviteModeBar').classList.remove('hidden');
     setTimeout(function () { try { msgInput.focus(); } catch (e) {} }, 50);
   }
 
   function openInvite() {
     if (!room || inviteBackdrop.classList.contains('open')) return;
+    enterInviteMode();
     $('smsInviteBtn').setAttribute('href', 'sms:?body=' + encodeURIComponent(buildInviteText() + '\n' + inviteUrl()));
     inviteBackdrop.classList.add('open');
-    pushLayer('invite', function () { inviteBackdrop.classList.remove('open'); });
+    pushLayer('invite', function () {
+      inviteBackdrop.classList.remove('open');
+      if (inviteMode && !invitePicked) {
+        exitInviteMode(true);
+      }
+    });
   }
   $('plusBtn').addEventListener('click', openInvite);
   $('closeInviteBtn').addEventListener('click', function () { closeTopLayer(); });
+  $('inviteCancelBtn').addEventListener('click', function () {
+    exitInviteMode(true);
+    setTimeout(function () { try { msgInput.focus(); } catch (e) {} }, 30);
+  });
 
   document.querySelectorAll('#inviteBackdrop .invite-ai').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -3489,6 +3578,7 @@ div.room-item { cursor: pointer; }
   }
   function tapEmoji(em) {
     // 이모티콘 피커와 그 아래 + 시트를 함께 닫고(대화방은 유지) 바로 전송
+    exitInviteMode(true);
     var targetDepth = Math.max(1, layers.length - 2);
     closeToDepth(targetDepth);
     sendText(em, 'none');
@@ -3580,6 +3670,7 @@ div.room-item { cursor: pointer; }
   function handlePhotoFile(file) {
     if (!file || !room) return;
     if (file.size > MAX_PHOTO_BYTES) { showToast('사진은 30MB 이하만 올릴 수 있어요'); return; }
+    exitInviteMode(true);
     closeInviteIfOpen();
     showToast('사진 업로드 중…');
     compressImage(file).then(function (c) {
@@ -3595,6 +3686,7 @@ div.room-item { cursor: pointer; }
     var label = kind === 'video' ? '동영상' : '첨부파일';
     if (file.size > limit) { showToast(label + '은 12MB 이하만 올릴 수 있어요'); return; }
     if (!file.size) { showToast('빈 파일은 올릴 수 없어요'); return; }
+    exitInviteMode(true);
     closeInviteIfOpen();
     showToast(label + ' 업로드 중…');
     readFileAsDataURL(file).then(function (dataUrl) {
@@ -3709,10 +3801,15 @@ div.room-item { cursor: pointer; }
     if (!room || sending) return;
     var raw = msgInput.value.trim();
     if (!raw) return;
+    var wasInvite = inviteMode;
     var text = raw.charAt(0) === '@' ? raw : mentionPrefix() + raw;
     sendText(text, mentionTarget, function () {
+      if (wasInvite) {
+        exitInviteMode(false);
+      }
       msgInput.value = '';
       msgInput.style.height = 'auto';
+      setTimeout(function () { try { msgInput.focus(); } catch (e) {} }, 30);
     });
   }
 
