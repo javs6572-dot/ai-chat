@@ -1040,6 +1040,9 @@ html, body {
 
     landing.classList.add('hidden');
     chatScreen.classList.remove('hidden');
+    if (location.search) {
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    }
     feed.scrollTop = feed.scrollHeight;
     startPolling();
   }
