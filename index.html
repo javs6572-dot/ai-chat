@@ -1093,14 +1093,7 @@ div.room-item { cursor: pointer; }
   cursor: zoom-in;
   background: var(--surface-2);
 }
-.media-video {
-  display: block;
-  width: 240px;
-  max-width: 100%;
-  max-height: 260px;
-  border-radius: 11px;
-  background: #000;
-}
+.media-kind-video { width: auto; max-height: none; background: transparent; }
 .media-video-card { display: flex; flex-direction: column; gap: 6px; padding: 5px 5px 3px; min-width: 200px; max-width: 240px; }
 .video-play {
   display: flex;
@@ -2526,7 +2519,7 @@ div.room-item { cursor: pointer; }
     var meta = media.meta || {};
     var kind = meta.kind || 'file';
     var wrap = document.createElement('div');
-    wrap.className = 'media media-' + kind;
+    wrap.className = 'media media-kind-' + kind;
     if (kind === 'image') {
       var img = document.createElement('img');
       img.className = 'media-img';
