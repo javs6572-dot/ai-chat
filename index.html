@@ -1293,7 +1293,7 @@ div.room-item { cursor: pointer; }
       <div class="input-row">
         <button type="button" class="plus-btn" id="plusBtn" title="첨부·초대">+</button>
         <textarea class="input-box" id="msgInput" rows="1" placeholder="메시지 입력"></textarea>
-        <button type="button" class="send-btn" id="sendBtn">전송</button>
+        <button type="button" class="send-btn" id="sendBtn">입력</button>
       </div>
     </div>
   </div>
@@ -3445,14 +3445,14 @@ div.room-item { cursor: pointer; }
   function exitInviteMode(restoreDraft) {
     if (!inviteMode && !savedDraft) {
       $('sendBtn').classList.remove('invite-blue');
-      $('sendBtn').textContent = '전송';
+      $('sendBtn').textContent = '입력';
       $('inviteModeBar').classList.add('hidden');
       return;
     }
     inviteMode = false;
     invitePicked = false;
     $('sendBtn').classList.remove('invite-blue');
-    $('sendBtn').textContent = '전송';
+    $('sendBtn').textContent = '입력';
     $('inviteModeBar').classList.add('hidden');
     if (restoreDraft) {
       msgInput.value = savedDraft || '';
