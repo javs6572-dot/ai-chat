@@ -840,6 +840,356 @@ button { font-family: inherit; }
 .manual-term { font-size: 13px; font-weight: 800; }
 .manual-desc { font-size: 12px; color: var(--quiet); line-height: 1.5; }
 .manual-section { font-size: 14px; font-weight: 900; padding: 2px 2px 0; }
+
+/* ================= A톡 v3 추가 스타일 ================= */
+.brand-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.brand-btn:active { opacity: 0.75; }
+.atok-logo {
+  border: none;
+  background: var(--kakao-yellow);
+  color: #191919;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  padding: 5px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+}
+.atok-logo:active { transform: scale(0.95); }
+.master-bar {
+  background: #FEF3C7;
+  color: #78350F;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .master-bar { background: #3B3320; color: #FDE68A; }
+}
+
+/* 내 닉네임 입력줄 */
+.nick-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--quiet);
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 8px 10px;
+  line-height: 1.35;
+}
+.nick-line b { color: var(--text); font-weight: 900; }
+.nick-line .nick-warn { color: var(--err); font-weight: 800; }
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 2px 4px;
+}
+
+/* 설정 — 내 정보 탭 */
+.profile-row { display: flex; align-items: center; gap: 8px; }
+.nick-view {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 9px 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.master-only-tag {
+  font-size: 10px;
+  font-weight: 900;
+  background: var(--kakao-yellow);
+  color: #191919;
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.backup-row { display: flex; gap: 7px; flex-wrap: wrap; }
+.master-ok { font-size: 18px; font-weight: 900; }
+.field-label { font-size: 12px; font-weight: 800; color: var(--quiet); }
+.confirm-msg { font-size: 14px; line-height: 1.55; white-space: pre-line; font-weight: 600; }
+.confirm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.send-btn.danger { background: #DC2626; color: #FFFFFF; }
+
+/* 방 목록 — 삭제 × 버튼 */
+div.room-item { cursor: pointer; }
+.room-del-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.room-del-btn.master { background: #DC2626; box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.28); }
+.room-del-btn:active { transform: scale(0.93); }
+.crown-badge { font-size: 13px; line-height: 1; flex-shrink: 0; }
+
+/* 상단 참석 미니 아바타 왕관 */
+.mini-wrap { position: relative; display: inline-flex; }
+.avatar-stack > .mini-wrap { margin-left: -7px; }
+.avatar-stack > .mini-wrap:first-child { margin-left: 0; }
+.mini-wrap .mini-avatar { margin-left: 0; }
+.mini-crown {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  font-size: 11px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* 내 말풍선 왕관 이름줄 */
+.row.me .msg-col { align-items: flex-end; }
+.me-sender {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-right: 2px;
+}
+
+/* 고정 핀 수정 버튼 */
+.pin-edit {
+  border: none;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text);
+  border-radius: 7px;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .pin-edit { background: rgba(255, 255, 255, 0.14); }
+}
+
+/* 메시지 삭제 버튼 */
+.msg-del-btn {
+  border: none;
+  background: rgba(0, 0, 0, 0.09);
+  color: var(--quiet);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .msg-del-btn { background: rgba(255, 255, 255, 0.16); }
+}
+.sys-wrap {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 96%;
+}
+.sys-wrap .sys-note { align-self: auto; }
+
+/* + 첨부·초대 시트 그리드 */
+.plus-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.plus-item {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 14px;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 6px 2px;
+}
+.plus-item:active { transform: scale(0.96); }
+.plus-ico { font-size: 24px; line-height: 1; }
+
+/* 이모티콘 피커 */
+.emoji-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.emoji-btn {
+  border: none;
+  background: transparent;
+  font-size: 27px;
+  line-height: 1;
+  min-height: 48px;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 0;
+}
+.emoji-btn:active { background: var(--surface-2); transform: scale(0.92); }
+.emoji-note { font-size: 11px; color: var(--quiet); font-weight: 600; text-align: center; }
+
+/* 첨부 미디어 말풍선 */
+.bubble.media-bubble {
+  padding: 5px;
+  overflow: hidden;
+  background: var(--bubble-other);
+  white-space: normal;
+}
+.row.me .bubble.media-bubble { background: var(--kakao-yellow); }
+.media { display: flex; flex-direction: column; gap: 4px; max-width: 250px; }
+.media-img {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  border-radius: 11px;
+  cursor: zoom-in;
+  background: var(--surface-2);
+}
+.media-video {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 11px;
+  background: #000;
+}
+.media-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 4px;
+  min-width: 190px;
+  max-width: 250px;
+}
+.media-ico { font-size: 22px; line-height: 1; flex-shrink: 0; }
+.media-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.media-name {
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+.media-size { font-size: 10px; color: var(--quiet); font-weight: 600; }
+.media-links { display: flex; gap: 4px; flex-shrink: 0; }
+.media-open {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+.media-caption {
+  padding: 4px 7px 3px;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 사진 확대 뷰어 */
+.viewer-backdrop {
+  align-items: stretch;
+  justify-content: stretch;
+  background: rgba(0, 0, 0, 0.94);
+  z-index: 35;
+  padding: 0;
+}
+.viewer { width: 100%; height: 100%; display: flex; flex-direction: column; color: #FFFFFF; }
+.viewer-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  flex-shrink: 0;
+}
+.viewer-top .back-btn { color: #FFFFFF; }
+.viewer-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.viewer-open {
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 6px 9px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.viewer-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px 22px;
+  overflow: auto;
+}
+.viewer-body img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+
+.dialog .dialog-body { padding: 4px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.tabs-4 { grid-template-columns: repeat(4, 1fr); }
+.tabs-4 .tab-btn { font-size: 11px; padding: 0 2px; }
 </style>
 </head>
 <body>
@@ -848,15 +1198,17 @@ button { font-family: inherit; }
   <!-- ================= 첫 화면: 개설된 방 목록 ================= -->
   <section class="home" id="homeScreen">
     <header class="home-top">
-      <div class="home-title-wrap">
+      <button type="button" class="brand-btn home-title-wrap" data-home aria-label="A톡 메인 화면으로">
         <img src="icon-192.png" alt="A톡 아이콘" class="home-icon">
         <h1>A톡</h1>
-      </div>
+      </button>
       <div class="home-actions">
+        <button type="button" class="top-btn" id="homeSettingsBtn">설정</button>
         <button type="button" class="top-btn" id="refreshRoomsBtn" aria-label="새로고침">↻</button>
         <button type="button" class="top-btn yellow" id="newRoomTopBtn">새 방 만들기</button>
       </div>
     </header>
+    <div class="master-bar hidden" id="masterBar">👑 주인 모드 — 모든 방에 삭제 × 가 표시돼요</div>
     <div class="room-list" id="roomList"></div>
     <div class="home-bottom">
       <button type="button" class="send-btn wide" id="newRoomBottomBtn">새 방 만들기</button>
@@ -868,6 +1220,7 @@ button { font-family: inherit; }
     <header class="top">
       <div class="room-left">
         <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
         <div class="room-title" id="roomTitle"></div>
         <div class="participants" id="participantsBox">
           <div class="avatar-stack" id="avatarStack"></div>
@@ -884,6 +1237,7 @@ button { font-family: inherit; }
       <span class="pin-tag">고정</span>
       <span class="pin-text" id="pinText"></span>
       <span class="pin-mode" id="pinMode"></span>
+      <button type="button" class="pin-edit hidden" id="pinEditBtn" aria-label="방 제목·고정 핀 수정" title="방 제목·고정 핀 수정">✎</button>
     </div>
 
     <div class="feed" id="feed"></div>
@@ -898,7 +1252,7 @@ button { font-family: inherit; }
         <button type="button" class="chip" data-target="none">사람끼리만</button>
       </div>
       <div class="input-row">
-        <button type="button" class="plus-btn" id="plusBtn" title="초대">+</button>
+        <button type="button" class="plus-btn" id="plusBtn" title="첨부·초대">+</button>
         <textarea class="input-box" id="msgInput" rows="1" placeholder="메시지 입력"></textarea>
         <button type="button" class="send-btn" id="sendBtn">전송</button>
       </div>
@@ -907,16 +1261,21 @@ button { font-family: inherit; }
 
   <div class="toast" id="toast"></div>
 
-  <!-- ================= 새 방 만들기 시트 ================= -->
+  <!-- 숨김 파일 선택 (사진 · 동영상 · 첨부파일) -->
+  <input type="file" id="filePhoto" accept="image/*" class="hidden">
+  <input type="file" id="fileVideo" accept="video/*" class="hidden">
+  <input type="file" id="fileAny" class="hidden">
+
+  <!-- ================= 새 방 만들기 시트 (닉네임 칸 없음) ================= -->
   <div class="backdrop" id="createBackdrop">
     <div class="sheet">
       <div class="sheet-head">
         <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
         <h2>새 방 만들기</h2>
-        <span class="spacer"></span>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
       </div>
       <input class="field" id="newTitle" type="text" placeholder="방 제목" maxlength="40" autocomplete="off">
-      <input class="field" id="newNick" type="text" placeholder="닉네임" maxlength="20" autocomplete="off">
+      <div class="nick-line" id="createNickLine"></div>
       <button type="button" class="vis-btn public" id="visToggleBtn">공개</button>
       <input class="field hidden" id="newPw" type="text" inputmode="numeric" placeholder="비밀번호 (숫자 4~8자리)" maxlength="8" autocomplete="off">
       <div class="form-err" id="createErr"></div>
@@ -924,16 +1283,16 @@ button { font-family: inherit; }
     </div>
   </div>
 
-  <!-- ================= 방 입장 시트 (방 목록 탭/초대 링크) ================= -->
+  <!-- ================= 방 입장 시트 (방 목록 탭/초대 링크 · 비밀번호) ================= -->
   <div class="backdrop" id="entryBackdrop">
     <div class="sheet">
       <div class="sheet-head">
         <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
         <h2 id="entryTitle">방 입장</h2>
-        <span class="spacer"></span>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
       </div>
       <div class="entry-room" id="entryRoomInfo"></div>
-      <input class="field" id="entryNick" type="text" placeholder="닉네임" maxlength="20" autocomplete="off">
+      <div class="nick-line" id="entryNickLine"></div>
       <input class="field hidden" id="entryPw" type="text" inputmode="numeric" placeholder="비밀번호 (비공개 방만)" maxlength="8" autocomplete="off">
       <div class="form-err" id="entryErr"></div>
       <button type="button" class="send-btn wide" id="entryBtn">입장</button>
@@ -946,17 +1305,53 @@ button { font-family: inherit; }
       <div class="sheet-head">
         <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
         <h2>설정</h2>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
         <button type="button" class="top-btn" id="closeSheetBtn">닫기</button>
       </div>
 
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="allai">전체AI 설정</button>
+      <div class="tabs tabs-4" id="settingsTabs">
+        <button type="button" class="tab-btn active" data-tab="profile">내 정보</button>
+        <button type="button" class="tab-btn" data-tab="allai">전체AI 설정</button>
         <button type="button" class="tab-btn" data-tab="members">AI 멤버</button>
         <button type="button" class="tab-btn" data-tab="invite">초대·보안</button>
       </div>
 
+      <!-- TAB 0: 내 정보 (닉네임 · 주인 인증 · 대화 백업) -->
+      <div class="tab-panel active" id="panel-profile">
+        <div class="card-box">
+          <div class="card-title">내 닉네임</div>
+          <div class="profile-row" id="nickViewRow">
+            <span class="nick-view" id="nickViewText">미설정</span>
+            <button type="button" class="btn-soft" id="nickEditBtn">수정</button>
+          </div>
+          <div class="profile-row hidden" id="nickEditRow">
+            <input class="field" id="nickInput" type="text" maxlength="20" placeholder="내 닉네임 (최대 20자)" autocomplete="off">
+            <button type="button" class="send-btn sm" id="nickSaveBtn">저장</button>
+          </div>
+          <div class="card-sub">저장한 닉네임은 방 만들기·입장·메시지 전송에 자동으로 쓰입니다. 바꿀 때만 '수정'을 누르세요.</div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-title">주인 인증 (마스터 관리자)</div>
+          <div class="profile-row">
+            <span class="nick-view" id="masterStatusText">미인증</span>
+            <button type="button" class="btn-soft" id="masterManageBtn">주인 인증</button>
+          </div>
+          <div class="card-sub">주인은 모든 방에 비밀번호 없이 입장하고, 모든 방 삭제(×)·설정·제목·고정 핀 변경·메시지 삭제·대화 백업을 할 수 있어요.</div>
+        </div>
+
+        <div class="card-box" id="backupCard">
+          <div class="card-title">대화 백업 저장 <span class="master-only-tag">주인 전용</span></div>
+          <div class="backup-row">
+            <button type="button" class="send-btn sm" id="exportJsonBtn">대화 백업 저장</button>
+            <button type="button" class="btn-soft" id="exportTxtBtn">텍스트(TXT) 저장</button>
+          </div>
+          <div class="card-sub" id="backupNote">대화방에 들어간 뒤 주인 인증을 하면 대화 전체를 저장할 수 있어요.</div>
+        </div>
+      </div>
+
       <!-- TAB 1: 전체AI 설정 -->
-      <div class="tab-panel active" id="panel-allai">
+      <div class="tab-panel" id="panel-allai">
         <div class="card-box">
           <div class="two-col">
             <button type="button" class="pick-btn" id="modePickBtn">
@@ -1024,6 +1419,10 @@ button { font-family: inherit; }
             <button type="button" class="switch" id="guestAiToggle">OFF</button>
           </div>
         </div>
+        <div class="card-box">
+          <div class="card-title">방 관리 <span class="master-only-tag">방장·주인</span></div>
+          <button type="button" class="btn-soft" id="editRoomBtn">방 제목 · 고정 핀 수정</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1034,39 +1433,47 @@ button { font-family: inherit; }
       <div class="sheet-head">
         <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
         <h2>메뉴</h2>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
         <button type="button" class="top-btn" id="closeManualBtn">닫기</button>
       </div>
 
       <div class="manual-section">버튼·선택 항목</div>
       <div class="manual-card">
-        <div class="manual-item"><div class="manual-term">새 방 만들기 · 방 목록</div><div class="manual-desc">첫 화면에 개설된 방들이 채팅 목록처럼 보입니다. 방을 누르면 바로 입장하고, 비공개 방은 비밀번호 입력 시트가 열립니다. 위·아래 '새 방 만들기' 버튼으로 새 방을 만듭니다.</div></div>
-        <div class="manual-item"><div class="manual-term">공개 / 비공개</div><div class="manual-desc">방을 만들 때 버튼을 누를 때마다 공개 ↔ 비공개가 바뀝니다. 기본은 공개이고, 비공개일 때만 비밀번호 입력란이 나타납니다.</div></div>
-        <div class="manual-item"><div class="manual-term">뒤로가기 ‹</div><div class="manual-desc">휴대폰 뒤로가기 버튼이나 화면 왼쪽 위 ‹ 를 누르면 이전 화면·시트로 돌아갑니다.</div></div>
-        <div class="manual-item"><div class="manual-term">참석 인원</div><div class="manual-desc">대화방 위쪽 제목 옆에 참석자 미니 프로필(최대 4개 겹침)과 참석 인원 숫자가 보입니다.</div></div>
-        <div class="manual-item"><div class="manual-term">@전체AI · @제미나이 · @챗GPT · @클로드 · @피클</div><div class="manual-desc">멘션 칩을 누르거나 메시지 앞에 @이름을 쓰면 해당 AI가 답합니다. @전체AI는 켜져 있는 모든 AI에게 함께 묻습니다.</div></div>
-        <div class="manual-item"><div class="manual-term">@피클</div><div class="manual-desc">피클은 외부 API가 없어 방에 "피클 호출이 기록됐어요. 피클 앱에서 이 방 초대 링크를 전해 주시면 콩순이 확인해요." 안내만 저장됩니다. 오류는 나지 않습니다.</div></div>
-        <div class="manual-item"><div class="manual-term">AI 멤버</div><div class="manual-desc">제미나이·챗GPT·클로드·피클마다 ON/OFF 스위치만 있습니다. 역할은 따로 정하지 않고, 참여 중인 AI들이 앞선 답변과 질문 맥락을 보고 중복되지 않게 각자 가장 잘할 수 있는 관점(검색·정리·검증·보완·반박 등)으로 자율 분담해 답합니다.</div></div>
-        <div class="manual-item"><div class="manual-term">@이름 부르기</div><div class="manual-desc">사람 메시지에 @닉네임이나 @제미나이·@챗GPT·@클로드·@피클·@전체AI를 쓰면 굵은 색으로 강조됩니다. 내 닉네임을 부르면 말풍선 테두리와 "나 호출" 배지, 알림으로 표시됩니다.</div></div>
-        <div class="manual-item"><div class="manual-term">사람끼리만</div><div class="manual-desc">AI를 부르지 않고 사람끼리 대화합니다. AI 호출 비용이 들지 않습니다.</div></div>
-        <div class="manual-item"><div class="manual-term">+ 초대</div><div class="manual-desc">대화 아래 왼쪽 + 버튼을 누르면 초대 메뉴가 열립니다. AI 멤버를 부르거나 사람을 초대할 수 있고, 선택하면 "'방이름' 당신을 초대합니다. Pin번호: XXXXX" 형식의 초대 문구(비공개 방은 비밀번호 포함)가 입력란에 자동으로 채워집니다. 전송만 누르면 바로 보내집니다.</div></div>
+        <div class="manual-item"><div class="manual-term">A톡 타이틀 · 로고</div><div class="manual-desc">어느 화면에서든 맨 위 'A톡' 타이틀이나 로고를 누르면 열려 있는 시트·창을 모두 닫고 메인 방 목록 화면으로 바로 이동합니다.</div></div>
+        <div class="manual-item"><div class="manual-term">뒤로가기 ‹</div><div class="manual-desc">휴대폰 뒤로가기 버튼이나 모든 화면·시트·창 왼쪽 위 ‹ 를 누르면 이전 화면·시트로 돌아갑니다.</div></div>
+        <div class="manual-item"><div class="manual-term">내 닉네임 (설정 → 내 정보)</div><div class="manual-desc">설정 맨 위 '내 닉네임'에 입력하고 '저장'을 누르면 읽기 전용으로 바뀌며 '수정' 버튼이 생깁니다. '수정'을 누르기 전까지 방 만들기·입장·메시지 전송에 저장된 닉네임이 자동으로 쓰입니다. 새 방 만들기와 입장 화면에는 닉네임 칸이 없습니다.</div></div>
+        <div class="manual-item"><div class="manual-term">주인 인증 (마스터 관리자)</div><div class="manual-desc">설정 → 내 정보 → '주인 인증'에서 주인 인증 키를 넣으면 이 기기에만 저장되고 '주인 해제'로 언제든 풀 수 있습니다. 서버는 키의 SHA-256 해시로만 검증하며 평문 키는 코드·시트·채팅에 남지 않습니다.</div></div>
+        <div class="manual-item"><div class="manual-term">👑 왕관</div><div class="manual-desc">방장과 주인의 닉네임 옆에 👑가 표시됩니다. 대화방 말풍선, 상단 참석자 미니 프로필, 방 목록에서 확인할 수 있습니다.</div></div>
+        <div class="manual-item"><div class="manual-term">× 방 삭제</div><div class="manual-desc">방 목록 각 방 오른쪽에 × 버튼이 보입니다. 주인은 모든 방에, 방장은 본인 방에만 표시되며 확인 후 방과 대화 전체를 삭제합니다. 삭제한 대화는 복구할 수 없습니다.</div></div>
+        <div class="manual-item"><div class="manual-term">메시지 삭제 ✕</div><div class="manual-desc">방장과 주인은 대화방에서 메시지 옆 작은 ✕ 버튼(또는 말풍선 길게 누르기)으로 어떤 메시지든 삭제할 수 있습니다.</div></div>
+        <div class="manual-item"><div class="manual-term">방 제목 · 고정 핀 수정</div><div class="manual-desc">방장과 주인은 대화방 제목·고정 핀 줄의 ✎ 버튼이나 설정 → 초대·보안 → '방 제목 · 고정 핀 수정'에서 방 제목과 고정 핀을 직접 바꿀 수 있습니다.</div></div>
+        <div class="manual-item"><div class="manual-term">대화 백업 저장</div><div class="manual-desc">주인이 대화방에서 설정 → 내 정보의 '대화 백업 저장'을 누르면 이 방의 전체 대화를 JSON 또는 TXT 파일로 내려받습니다.</div></div>
+        <div class="manual-item"><div class="manual-term">+ 첨부 · 초대</div><div class="manual-desc">대화 아래 왼쪽 + 버튼을 누르면 이모티콘·사진·동영상·첨부파일과 AI 멤버 부르기, 사람 초대 메뉴가 열립니다.</div></div>
+        <div class="manual-item"><div class="manual-term">이모티콘</div><div class="manual-desc">표정·감성·업무·일상 이모티콘 70개가 들어 있습니다. 누르면 바로 전송되며 AI는 호출하지 않습니다.</div></div>
+        <div class="manual-item"><div class="manual-term">사진</div><div class="manual-desc">사진을 고르면 가로 최대 1280px JPEG로 자동으로 줄여 Google Drive 'A톡_첨부파일' 폴더에 올리고, 말풍선에 사진 미리보기가 나타납니다. 사진을 누르면 크게 보기 창이 열립니다.</div></div>
+        <div class="manual-item"><div class="manual-term">동영상 · 첨부파일</div><div class="manual-desc">동영상과 첨부파일은 12MB 이하만 올릴 수 있으며, 말풍선 카드의 재생·열기·다운로드 버튼으로 엽니다.</div></div>
+        <div class="manual-item"><div class="manual-term">AI 멤버 부르기 · 사람 초대</div><div class="manual-desc">AI를 부르거나 사람을 초대하면 "'방이름' 당신을 초대합니다. Pin번호: XXXXX" 형식의 초대 문구(비공개 방은 비밀번호 포함)가 입력란에 자동으로 채워집니다. 전송만 누르면 바로 보내집니다.</div></div>
         <div class="manual-item"><div class="manual-term">연락처에서 선택</div><div class="manual-desc">지원 브라우저(안드로이드 크롬 등)에서는 브라우저 연락처 선택창이 열립니다. 지원하지 않는 브라우저에서는 공유하기·문자로 보내기·링크 복사로 초대해 주세요. 주소록 전체를 가져오지 않습니다.</div></div>
-        <div class="manual-item"><div class="manual-term">답변 방식</div><div class="manual-desc">설정에서 누르면 선택창이 열립니다. 동시 답변은 각자 답하고, 순차 토론은 앞 AI 답을 읽고 보완·반박하며, 최종 요약은 켜진 AI 답을 모아 '전체AI 결론 요약' 1개만 게시합니다.</div></div>
-        <div class="manual-item"><div class="manual-term">답변 길이</div><div class="manual-desc">누르면 선택창이 열립니다. 짧게 1~2문장, 보통 3~5문장, 자세히는 근거·예시를 포함한 상세 답변입니다.</div></div>
-        <div class="manual-item"><div class="manual-term">AI 상호 참고 · 결론 자동 고정 · 비용 절약 가드</div><div class="manual-desc">한 줄에 3개 버튼이 있습니다. 누를 때마다 ON(노란색) ↔ OFF(회색)으로 바뀝니다. 상호 참고는 뒤 AI가 앞 답을 참고, 결론 자동 고정은 AI 답 첫 문장을 위 고정 핀에 올리고, 비용 절약 가드는 답변 토큰을 제한합니다.</div></div>
-        <div class="manual-item"><div class="manual-term">[역할: ○○] 역할 배지</div><div class="manual-desc">AI들은 답변 맨 첫 줄에 [역할: 핵심 정리], [역할: 오류 검증], [역할: 대안 제시], [역할: 근거 확인]처럼 이번 의제에서 맡은 역할을 먼저 밝히고 본문을 씁니다. 말풍선 위 AI 이름 옆에 작은 컬러 배지로 표시되며, 역할은 AI끼리 겹치지 않게 자율 분담합니다.</div></div>
+        <div class="manual-item"><div class="manual-term">@전체AI · @제미나이 · @챗GPT · @클로드 · @피클</div><div class="manual-desc">멘션 칩을 누르거나 메시지 앞에 @이름을 쓰면 해당 AI가 답합니다. @전체AI는 켜져 있는 모든 AI에게 함께 묻습니다. @피클은 외부 API가 없어 방에 안내만 저장됩니다.</div></div>
+        <div class="manual-item"><div class="manual-term">사람끼리만</div><div class="manual-desc">AI를 부르지 않고 사람끼리 대화합니다. AI 호출 비용이 들지 않습니다.</div></div>
+        <div class="manual-item"><div class="manual-term">@이름 부르기</div><div class="manual-desc">사람 메시지에 @닉네임이나 @제미나이·@챗GPT·@클로드·@피클·@전체AI를 쓰면 굵은 색으로 강조됩니다. 내 닉네임을 부르면 말풍선 테두리와 "나 호출" 배지, 알림으로 표시됩니다.</div></div>
+        <div class="manual-item"><div class="manual-term">답변 방식 · 답변 길이</div><div class="manual-desc">설정에서 누르면 라디오 선택창이 열립니다. 동시 답변/순차 토론/최종 요약, 짧게/보통/자세히 중에서 고릅니다.</div></div>
+        <div class="manual-item"><div class="manual-term">AI 상호 참고 · 결론 자동 고정 · 비용 절약 가드</div><div class="manual-desc">한 줄에 3개 버튼이 있습니다. 누를 때마다 ON(노란색) ↔ OFF(회색)으로 바뀝니다.</div></div>
+        <div class="manual-item"><div class="manual-term">AI 멤버 · [역할: ○○] 배지</div><div class="manual-desc">제미나이·챗GPT·클로드·피클마다 ON/OFF 스위치만 있습니다. 역할은 AI들이 자율 분담하고, 답변 첫 줄의 [역할: ...]은 말풍선 AI 이름 옆 컬러 배지로 표시됩니다.</div></div>
         <div class="manual-item"><div class="manual-term">방 공통 규칙</div><div class="manual-desc">이 방의 모든 AI에게 함께 전달되는 규칙입니다. 예: 개인정보 언급 금지, 추정 금지 등.</div></div>
-        <div class="manual-item"><div class="manual-term">초대 링크</div><div class="manual-desc">카톡·문자로 보내면 받은 사람이 방 목록에서 방을 누르거나 링크로 입장합니다.</div></div>
-        <div class="manual-item"><div class="manual-term">방 비밀번호</div><div class="manual-desc">켜면 초대 링크와 함께 4~8자리 숫자 비밀번호를 알아야 입장할 수 있습니다.</div></div>
-        <div class="manual-item"><div class="manual-term">초대자 AI 호출</div><div class="manual-desc">끄면 방장만 AI를 부를 수 있고, 초대받은 사람이 보낸 메시지에는 AI가 답하지 않습니다.</div></div>
+        <div class="manual-item"><div class="manual-term">초대 링크 · 방 비밀번호 · 초대자 AI 호출</div><div class="manual-desc">초대 링크를 카톡·문자로 보내면 받은 사람이 방 목록에서 방을 누르거나 링크로 입장합니다. 방 비밀번호(4~8자리 숫자)를 켜면 비밀번호를 알아야 입장합니다. 초대자 AI 호출을 끄면 방장만 AI를 부를 수 있습니다.</div></div>
       </div>
 
       <div class="manual-section">주의사항</div>
       <div class="manual-card">
+        <div class="manual-item"><div class="manual-term">첨부파일 공개 범위</div><div class="manual-desc">사진·동영상·첨부파일은 Google Drive 'A톡_첨부파일' 폴더에 저장되고 링크를 아는 사람이면 볼 수 있게 공유됩니다. 개인정보·사생활·비밀번호가 담긴 파일은 올리지 마세요.</div></div>
+        <div class="manual-item"><div class="manual-term">파일 용량 제한</div><div class="manual-desc">동영상·첨부파일은 12MB 이하만 올릴 수 있습니다. 사진은 최대 가로 1280px JPEG로 자동 압축됩니다.</div></div>
+        <div class="manual-item"><div class="manual-term">주인 인증 키 보안</div><div class="manual-desc">주인 인증 키는 Pickle 금고에만 보관하고 채팅·메모에 적지 마세요. 이 앱은 키를 해시로만 검증하며, 키를 가진 사람은 모든 방을 관리할 수 있습니다. 인증 키는 언제든 설정 → 내 정보에서 '주인 해제'할 수 있습니다.</div></div>
         <div class="manual-item"><div class="manual-term">API 키 미등록 안내</div><div class="manual-desc">챗GPT·클로드는 API 키가 등록되기 전까지 "챗GPT API 키가 아직 등록되지 않았어요.", "클로드 API 키가 아직 등록되지 않았어요." 안내만 표시됩니다. 제미나이는 지금 바로 동작합니다.</div></div>
         <div class="manual-item"><div class="manual-term">제미나이 503 자동 재시도</div><div class="manual-desc">제미나이 서버가 잠시 혼잡(HTTP 503)하면 짧게 최대 2회 다시 시도하고, 계속되면 예비 모델(gemini-3-flash-preview)로 자동으로 바꿔 답합니다.</div></div>
         <div class="manual-item"><div class="manual-term">유료 API 비용</div><div class="manual-desc">챗GPT·클로드 같은 유료 API는 호출한 만큼 요금이 발생할 수 있습니다. '비용 절약 가드'와 '초대자 AI 호출'을 활용하세요.</div></div>
         <div class="manual-item"><div class="manual-term">개인정보·비밀번호</div><div class="manual-desc">개인정보·사생활·비밀번호는 채팅에 입력하지 마세요. AI가 답하지 않도록 설정되어 있지만 입력한 내용은 방 기록에 남습니다.</div></div>
-        <div class="manual-item"><div class="manual-term">방장 권한</div><div class="manual-desc">설정 변경과 초대·보안 항목은 방장만 바꿀 수 있습니다. 초대받은 사람은 보기만 됩니다.</div></div>
+        <div class="manual-item"><div class="manual-term">방장 권한</div><div class="manual-desc">설정 변경과 초대·보안 항목은 방장(또는 주인)만 바꿀 수 있습니다. 초대받은 사람은 보기만 됩니다.</div></div>
       </div>
 
       <div class="manual-section">사용팁</div>
@@ -1078,14 +1485,23 @@ button { font-family: inherit; }
     </div>
   </div>
 
-  <!-- ================= + 초대 시트 ================= -->
+  <!-- ================= + 첨부·초대 시트 ================= -->
   <div class="backdrop" id="inviteBackdrop">
     <div class="sheet">
       <div class="sheet-head">
         <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
-        <h2>초대</h2>
-        <span class="spacer"></span>
+        <h2>첨부 · 초대</h2>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
+        <button type="button" class="top-btn" id="closeInviteBtn">닫기</button>
       </div>
+
+      <div class="plus-grid">
+        <button type="button" class="plus-item" id="pickEmojiBtn"><span class="plus-ico">😊</span><span>이모티콘</span></button>
+        <button type="button" class="plus-item" id="pickPhotoBtn"><span class="plus-ico">🖼️</span><span>사진</span></button>
+        <button type="button" class="plus-item" id="pickVideoBtn"><span class="plus-ico">🎬</span><span>동영상</span></button>
+        <button type="button" class="plus-item" id="pickFileBtn"><span class="plus-ico">📎</span><span>첨부파일</span></button>
+      </div>
+      <div class="card-sub">사진은 자동으로 줄여 올려요. 동영상·첨부파일은 12MB 이하이며 Google Drive 'A톡_첨부파일'에 저장되어 링크를 아는 사람이면 볼 수 있어요. 개인정보 파일은 올리지 마세요.</div>
 
       <div class="card-title">AI 멤버 부르기</div>
       <div class="invite-ai-grid">
@@ -1109,12 +1525,27 @@ button { font-family: inherit; }
     </div>
   </div>
 
+  <!-- ================= 이모티콘 피커 ================= -->
+  <div class="backdrop" id="emojiBackdrop">
+    <div class="sheet">
+      <div class="sheet-head">
+        <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
+        <h2>이모티콘</h2>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
+        <button type="button" class="top-btn" id="closeEmojiBtn">닫기</button>
+      </div>
+      <div class="emoji-note">누르면 바로 전송돼요 (AI 호출 없음)</div>
+      <div class="emoji-grid" id="emojiGrid"></div>
+    </div>
+  </div>
+
   <!-- ================= 라디오 선택창 (답변 방식 / 답변 길이) ================= -->
   <div class="backdrop dialog-backdrop" id="radioBackdrop">
     <div class="dialog" role="dialog" aria-modal="true">
       <div class="sheet-head">
         <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
         <h2 id="radioTitle">선택</h2>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
         <span class="spacer"></span>
       </div>
       <div class="radio-list" id="radioList" role="radiogroup"></div>
@@ -1127,6 +1558,7 @@ button { font-family: inherit; }
       <div class="sheet-head">
         <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
         <h2 id="pwDialogTitle">방 비밀번호</h2>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
         <span class="spacer"></span>
       </div>
       <div class="dialog-body">
@@ -1136,11 +1568,86 @@ button { font-family: inherit; }
       </div>
     </div>
   </div>
-</div>
 
-<style>
-.dialog .dialog-body { padding: 4px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
-</style>
+  <!-- ================= 주인 인증 / 관리 창 ================= -->
+  <div class="backdrop dialog-backdrop" id="masterBackdrop">
+    <div class="dialog" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
+        <h2>주인 인증</h2>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
+        <span class="spacer"></span>
+      </div>
+      <div class="dialog-body">
+        <div id="masterAuthedBox" class="hidden">
+          <div class="master-ok">👑 주인 인증됨</div>
+          <div class="card-sub" style="margin-top:6px;">모든 방에 비밀번호 없이 입장하고, 모든 방 삭제(×)·설정·제목·고정 핀 변경·메시지 삭제·대화 백업을 할 수 있어요.</div>
+          <button type="button" class="btn-soft" id="masterLogoutBtn" style="margin-top:10px; width:100%;">주인 해제</button>
+        </div>
+        <div id="masterLoginBox">
+          <div class="card-sub">Pickle 금고에 저장된 주인 인증 키(ATOK_MASTER_KEY)를 붙여넣으세요. 키는 이 기기에만 저장되며 서버에는 해시로만 검증됩니다.</div>
+          <input class="field" id="masterKeyInput" type="password" placeholder="주인 인증 키" autocomplete="off" style="margin-top:8px;">
+          <div class="form-err" id="masterErr" style="margin-top:6px;"></div>
+          <button type="button" class="send-btn wide" id="masterAuthBtn" style="margin-top:10px;">인증</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 방 제목 · 고정 핀 직접 수정 창 ================= -->
+  <div class="backdrop dialog-backdrop" id="editRoomBackdrop">
+    <div class="dialog" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
+        <h2>방 제목 · 고정 핀</h2>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
+        <span class="spacer"></span>
+      </div>
+      <div class="dialog-body">
+        <div class="field-label">방 제목</div>
+        <input class="field" id="editRoomTitle" type="text" maxlength="40" placeholder="방 제목" autocomplete="off">
+        <div class="field-label">고정 핀</div>
+        <input class="field" id="editRoomPin" type="text" maxlength="200" placeholder="고정 핀 내용" autocomplete="off">
+        <div class="form-err" id="editRoomErr"></div>
+        <button type="button" class="send-btn wide" id="editRoomSaveBtn">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 확인 창 (방/메시지 삭제) ================= -->
+  <div class="backdrop dialog-backdrop" id="confirmBackdrop">
+    <div class="dialog" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
+        <h2 id="confirmTitle">확인</h2>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
+        <span class="spacer"></span>
+      </div>
+      <div class="dialog-body">
+        <div class="confirm-msg" id="confirmMsg"></div>
+        <div class="confirm-row">
+          <button type="button" class="btn-soft" id="confirmCancelBtn">취소</button>
+          <button type="button" class="send-btn" id="confirmOkBtn">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 사진 확대 뷰어 ================= -->
+  <div class="backdrop viewer-backdrop" id="viewerBackdrop">
+    <div class="viewer">
+      <div class="viewer-top">
+        <button type="button" class="back-btn" data-back aria-label="뒤로">‹</button>
+        <div class="viewer-title" id="viewerTitle">사진</div>
+        <button type="button" class="atok-logo" data-home aria-label="A톡 메인 화면으로">A톡</button>
+        <a class="viewer-open" id="viewerOpenLink" href="#" target="_blank" rel="noopener">원본 열기</a>
+      </div>
+      <div class="viewer-body" id="viewerBody">
+        <img id="viewerImg" alt="첨부 사진">
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -1150,19 +1657,33 @@ button { font-family: inherit; }
   var PUBLIC_URL = 'https://javs6572-dot.github.io/ai-chat/';
   var STORE_KEY = 'atok_rooms_v1';
   var NICK_KEY = 'atok_nick_v1';
+  var MASTER_KEY_STORAGE = 'atok_master_key_v1';
   var AI_ORDER = ['gemini', 'gpt', 'claude', 'pickle'];
   var AI_NAMES = { gemini: '제미나이', gpt: '챗GPT', claude: '클로드', pickle: '피클' };
-  var ROLE_OPTIONS = null; // (제거됨) 수동 역할 지정 없음 — AI가 자율 분담
   var MODE_LABELS = { parallel: '동시 답변', debate: '순차 토론', summary: '최종 요약' };
   var LEN_LABELS = { short: '짧게', normal: '보통', detail: '자세히' };
   var AVATAR_COLORS = ['#4F46E5', '#0F766E', '#C2410C', '#2563EB', '#7C3AED', '#BE185D', '#0369A1', '#15803D'];
   var POLL_MS = 2500;
+  var MAX_VIDEO_BYTES = 12 * 1024 * 1024;
+  var MAX_FILE_BYTES = 12 * 1024 * 1024;
+  var MAX_PHOTO_BYTES = 30 * 1024 * 1024;
+  var EMOJIS = [
+    '😀', '😃', '😄', '😁', '😆', '😅', '😂', '🙂', '🙃', '😉', '😊', '😇', '😍',
+    '🥰', '😘', '😋', '😎', '🤩', '🥳', '🤔', '🤨', '😮', '😲', '😢', '😭',
+    '😤', '😡', '🥺', '😴', '🤗', '🤭',
+    '❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '💕', '💞', '💖', '✨', '🌟', '💫', '🎉', '🎊', '🔥',
+    '👍', '👏', '🙏', '💪', '👌', '✌️', '🤝', '📌', '📎', '✅', '❗', '❓',
+    '⏰', '☕', '🍀', '🌸', '🌈', '🎵', '🎶', '💡', '🚀', '📷', '🎬'
+  ];
 
-  var room = null;          // { room_id, title, nickname, password, owner_token }
+  var room = null;          // { room_id, title, nickname, password, owner_token, owner_name }
+  var ownerName = '';
   var settings = null;
   var pinValue = '';
   var hasPassword = false;
   var isOwner = false;
+  var isMaster = false;
+  var masterKey = '';
   var mentionTarget = 'all';
   var sending = false;
   var pollTimer = null;
@@ -1178,6 +1699,9 @@ button { font-family: inherit; }
   var createPrivate = false;
   var entryState = null;
   var radioState = null;
+  var confirmState = null;
+  var viewerMeta = null;
+  var nickEditing = false;
   var layers = [];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -1188,6 +1712,9 @@ button { font-family: inherit; }
   var createBackdrop = $('createBackdrop'), entryBackdrop = $('entryBackdrop');
   var settingsBackdrop = $('settingsBackdrop'), manualBackdrop = $('manualBackdrop');
   var inviteBackdrop = $('inviteBackdrop'), radioBackdrop = $('radioBackdrop'), pwBackdrop = $('pwBackdrop');
+  var emojiBackdrop = $('emojiBackdrop'), viewerBackdrop = $('viewerBackdrop');
+  var masterBackdrop = $('masterBackdrop'), editRoomBackdrop = $('editRoomBackdrop');
+  var confirmBackdrop = $('confirmBackdrop');
 
   /* ---------------- 공통 ---------------- */
   function showToast(txt) {
@@ -1236,6 +1763,13 @@ button { font-family: inherit; }
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
   }
 
+  function formatBytes(n) {
+    n = Number(n) || 0;
+    if (n < 1024) { return n + ' B'; }
+    if (n < 1048576) { return (n / 1024).toFixed(1) + ' KB'; }
+    return (n / 1048576).toFixed(1) + ' MB';
+  }
+
   function callApi(payload) {
     return fetch(API_URL, {
       method: 'POST',
@@ -1256,7 +1790,7 @@ button { font-family: inherit; }
     });
   }
 
-  /* ---------------- 저장 기록 (닉네임·방장 토큰·비밀번호) ---------------- */
+  /* ---------------- 저장 기록 (닉네임·방장 토큰·비밀번호·주인 키) ---------------- */
   function loadRooms() {
     try {
       var list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
@@ -1275,11 +1809,34 @@ button { font-family: inherit; }
     list.unshift(rec);
     try { localStorage.setItem(STORE_KEY, JSON.stringify(list.slice(0, 20))); } catch (e) {}
   }
+  function removeSavedRecord(id) {
+    var list = loadRooms().filter(function (r) { return r && r.room_id !== id; });
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch (e) {}
+  }
   function getSavedNickname() {
     try { return localStorage.getItem(NICK_KEY) || ''; } catch (e) { return ''; }
   }
   function saveNickname(n) {
-    try { if (n) localStorage.setItem(NICK_KEY, n); } catch (e) {}
+    try { if (n) localStorage.setItem(NICK_KEY, n); else localStorage.removeItem(NICK_KEY); } catch (e) {}
+  }
+  function getStoredMasterKey() {
+    try { return localStorage.getItem(MASTER_KEY_STORAGE) || ''; } catch (e) { return ''; }
+  }
+  function setStoredMasterKey(k) {
+    try { if (k) localStorage.setItem(MASTER_KEY_STORAGE, k); else localStorage.removeItem(MASTER_KEY_STORAGE); } catch (e) {}
+  }
+  function masterField() {
+    return (isMaster && masterKey) ? masterKey : '';
+  }
+  function canManageRoom() {
+    return !!(room && (isOwner || isMaster));
+  }
+  function isCrownedName(name) {
+    if (!name) return false;
+    var n = String(name).trim();
+    if (ownerName && n === ownerName) return true;
+    if (isMaster && room && room.nickname && n === room.nickname) return true;
+    return false;
   }
 
   /* ---------------- 뒤로가기(popstate) · 레이어 스택 ---------------- */
@@ -1301,6 +1858,18 @@ button { font-family: inherit; }
       try { top.close(); } catch (e) {}
     }
   }
+  function closeToDepth(targetDepth) {
+    if (targetDepth < 0) targetDepth = 0;
+    if (layers.length <= targetDepth) return;
+    try {
+      history.go(targetDepth - layers.length);
+    } catch (e) {
+      while (layers.length > targetDepth) {
+        var l = layers.pop();
+        try { l.close(); } catch (err) {}
+      }
+    }
+  }
   function resetLayersAndHistory(url) {
     while (layers.length) {
       var l = layers.pop();
@@ -1317,6 +1886,25 @@ button { font-family: inherit; }
   });
   document.querySelectorAll('[data-back]').forEach(function (btn) {
     btn.addEventListener('click', function () { closeTopLayer(); });
+  });
+
+  /* ---------------- 메인(방 목록)으로 즉시 이동 : A톡 타이틀/로고 ---------------- */
+  function closeAllBackdrops() {
+    [createBackdrop, entryBackdrop, settingsBackdrop, manualBackdrop, inviteBackdrop, radioBackdrop,
+      pwBackdrop, emojiBackdrop, viewerBackdrop, masterBackdrop, editRoomBackdrop, confirmBackdrop
+    ].forEach(function (b) { b.classList.remove('open'); });
+    confirmState = null; radioState = null; entryState = null; viewerMeta = null;
+  }
+  function goHome() {
+    resetLayersAndHistory(location.pathname);
+    if (!chatScreen.classList.contains('hidden')) { closeChat(); }
+    closeAllBackdrops();
+    homeScreen.classList.remove('hidden');
+    chatScreen.classList.add('hidden');
+    loadRoomList(false);
+  }
+  document.querySelectorAll('[data-home]').forEach(function (btn) {
+    btn.addEventListener('click', function () { goHome(); });
   });
 
   /* ---------------- 방 목록 (첫 화면) ---------------- */
@@ -1341,6 +1929,13 @@ button { font-family: inherit; }
   function renderRoomList(failed) {
     var box = $('roomList');
     box.innerHTML = '';
+    if (!roomsLoaded) {
+      var e0 = document.createElement('div');
+      e0.className = 'room-empty';
+      e0.textContent = '방 목록을 불러오는 중…';
+      box.appendChild(e0);
+      return;
+    }
     if (failed && !roomsList.length) {
       var e1 = document.createElement('div');
       e1.className = 'room-empty';
@@ -1355,10 +1950,13 @@ button { font-family: inherit; }
       box.appendChild(e2);
       return;
     }
+    var myNick = getSavedNickname();
     roomsList.forEach(function (r) {
-      var item = document.createElement('button');
-      item.type = 'button';
+      var savedRec = getSavedRecord(r.room_id);
+      var item = document.createElement('div');
       item.className = 'room-item';
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
       item.setAttribute('data-room-id', r.room_id);
 
       var av = document.createElement('span');
@@ -1374,10 +1972,21 @@ button { font-family: inherit; }
       var nm = document.createElement('span');
       nm.className = 'room-name';
       nm.textContent = r.title || 'A톡 단톡방';
+      l1.appendChild(nm);
+
+      var ownerMe = !!(savedRec && savedRec.owner_token);
+      var masterOwn = isMaster && r.owner_name && myNick && r.owner_name === myNick;
+      if (ownerMe || masterOwn) {
+        var cr = document.createElement('span');
+        cr.className = 'crown-badge';
+        cr.textContent = '👑';
+        cr.title = '방장';
+        l1.appendChild(cr);
+      }
+
       var mc = document.createElement('span');
       mc.className = 'room-members';
       mc.textContent = String(r.member_count || 0);
-      l1.appendChild(nm);
       l1.appendChild(mc);
       if (r.has_password) {
         var lock = document.createElement('span');
@@ -1401,38 +2010,60 @@ button { font-family: inherit; }
       item.appendChild(av);
       item.appendChild(main);
       item.appendChild(tm);
+
+      var canDel = isMaster || ownerMe;
+      if (canDel) {
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'room-del-btn' + (isMaster ? ' master' : '');
+        del.textContent = '×';
+        del.title = isMaster ? '주인 권한으로 방 삭제' : '방 삭제';
+        del.setAttribute('aria-label', '방 삭제');
+        del.addEventListener('click', function (e) {
+          e.stopPropagation();
+          deleteRoomFlow(r, savedRec);
+        });
+        item.appendChild(del);
+      }
+
       item.addEventListener('click', function () { tapRoom(r); });
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapRoom(r); }
+      });
       box.appendChild(item);
     });
   }
 
   function tapRoom(r) {
     var saved = getSavedRecord(r.room_id);
-    var nick = (saved && saved.nickname) || getSavedNickname() || '';
-    if (!r.has_password && nick) {
+    var nick = getSavedNickname() || (saved && saved.nickname) || '';
+    if (!nick) {
+      openEntrySheet(r, { password: '', err: '' });
+      return;
+    }
+    if (!r.has_password || isMaster) {
       directJoin(r, nick);
       return;
     }
-    openEntrySheet(r, { nickname: nick, password: '', err: '' });
+    openEntrySheet(r, { password: '', err: '' });
   }
 
   function directJoin(r, nick) {
     var saved = getSavedRecord(r.room_id);
     var pw = (saved && saved.password) || '';
     var ownerToken = (saved && saved.owner_token) || '';
-    callApi({
-      action: 'join_room', room_id: r.room_id, nickname: nick, password: pw, owner_token: ownerToken
-    }).then(function (data) {
+    var body = { action: 'join_room', room_id: r.room_id, nickname: nick, password: pw, owner_token: ownerToken };
+    if (masterField()) body.master_key = masterField();
+    callApi(body).then(function (data) {
       var rec = {
         room_id: data.room.room_id, title: data.room.title, nickname: nick,
-        password: pw, owner_token: data.owner_verified ? ownerToken : ''
+        password: pw, owner_token: ownerToken
       };
       saveRoomRecord(rec);
-      saveNickname(nick);
       enterRoom(data, rec);
     }).catch(function (e) {
       if (e.code === 'wrong_password') {
-        openEntrySheet(r, { nickname: nick, password: '', err: '비밀번호가 맞지 않아요. 다시 입력해 주세요.' });
+        openEntrySheet(r, { password: '', err: '비밀번호가 맞지 않아요. 다시 입력해 주세요.' });
       } else if (e.code === 'room_not_found') {
         showToast('방을 찾을 수 없어 목록을 새로 불러왔어요');
         loadRoomList(false);
@@ -1442,7 +2073,81 @@ button { font-family: inherit; }
     });
   }
 
-  /* ---------------- 방 입장 시트 ---------------- */
+  /* ---------------- 방 삭제 (주인: 모든 방 / 방장: 본인 방) ---------------- */
+  function deleteRoomFlow(r, savedRec) {
+    openConfirm({
+      title: '방 삭제',
+      message: '이 방을 삭제할까요?\n방과 대화 기록이 모두 삭제되고 복구할 수 없어요.',
+      okLabel: '삭제',
+      danger: true,
+      onOk: function () {
+        var body = { action: 'delete_room', room_id: r.room_id, owner_token: (savedRec && savedRec.owner_token) || '' };
+        if (masterField()) body.master_key = masterField();
+        callApi(body).then(function () {
+          removeSavedRecord(r.room_id);
+          showToast('방을 삭제했어요');
+          loadRoomList(false);
+        }).catch(function (e) {
+          if (e && e.code === 'forbidden') showToast('삭제 권한이 없어요');
+          else if (e && e.code === 'room_not_found') { showToast('이미 삭제된 방이에요'); loadRoomList(false); }
+          else showToast('삭제하지 못했어요. 잠시 후 다시 시도해 주세요');
+        });
+      }
+    });
+  }
+
+  /* ---------------- 확인 창 ---------------- */
+  function openConfirm(opts) {
+    opts = opts || {};
+    confirmState = opts;
+    $('confirmTitle').textContent = opts.title || '확인';
+    $('confirmMsg').textContent = opts.message || '';
+    $('confirmOkBtn').textContent = opts.okLabel || '확인';
+    $('confirmOkBtn').classList.toggle('danger', !!opts.danger);
+    if (confirmBackdrop.classList.contains('open')) return;
+    confirmBackdrop.classList.add('open');
+    pushLayer('confirm', function () { confirmBackdrop.classList.remove('open'); confirmState = null; });
+  }
+  $('confirmCancelBtn').addEventListener('click', function () { closeTopLayer(); });
+  $('confirmOkBtn').addEventListener('click', function () {
+    var st = confirmState;
+    closeTopLayer();
+    if (st && typeof st.onOk === 'function') st.onOk();
+  });
+
+  /* ---------------- 내 닉네임 입력줄 (방 만들기 / 입장) ---------------- */
+  function fillNickLine(box) {
+    box.innerHTML = '';
+    var nick = getSavedNickname();
+    if (nick) {
+      var lab = document.createElement('span');
+      lab.textContent = '내 닉네임: ';
+      var b = document.createElement('b');
+      b.textContent = nick;
+      box.appendChild(lab);
+      box.appendChild(b);
+    } else {
+      var warn = document.createElement('span');
+      warn.className = 'nick-warn';
+      warn.textContent = '내 닉네임: 미설정 — 설정에서 먼저 저장해 주세요';
+      box.appendChild(warn);
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'link-btn';
+    btn.textContent = nick ? '변경' : '설정에서 입력';
+    btn.addEventListener('click', function () { openProfileFromSheet(); });
+    box.appendChild(btn);
+  }
+  function openProfileFromSheet() {
+    resetLayersAndHistory(location.pathname);
+    closeAllBackdrops();
+    openSettings('profile');
+  }
+  function renderCreateNickLine() { fillNickLine($('createNickLine')); }
+  function renderEntryNickLine() { fillNickLine($('entryNickLine')); }
+
+  /* ---------------- 방 입장 시트 (비밀번호) ---------------- */
   function openEntrySheet(roomInfo, prefill) {
     if (entryBackdrop.classList.contains('open')) return;
     prefill = prefill || {};
@@ -1453,43 +2158,46 @@ button { font-family: inherit; }
     if (unknown) {
       info.textContent = '초대 코드 ' + roomInfo.room_id;
     } else {
-      info.textContent = '인원 ' + (roomInfo.member_count || 0) + '명 · ' + (roomInfo.has_password ? '🔒 비밀번호가 필요한 비공개 방' : '공개 방');
+      info.textContent = '인원 ' + (roomInfo.member_count || 0) + '명 · ' + (roomInfo.has_password ? '🔒 비밀번호가 필요한 비공개 방' : '공개 방') + (isMaster ? ' · 👑 주인은 비밀번호 없이 입장' : '');
     }
-    $('entryNick').value = prefill.nickname || getSavedNickname() || '';
+    renderEntryNickLine();
+    var needPw = (roomInfo.has_password || unknown) && !isMaster;
     $('entryPw').value = prefill.password || '';
-    $('entryPw').classList.toggle('hidden', !(roomInfo.has_password || unknown));
+    $('entryPw').classList.toggle('hidden', !needPw);
     $('entryErr').textContent = prefill.err || '';
     entryBackdrop.classList.add('open');
     pushLayer('entry', function () { entryBackdrop.classList.remove('open'); entryState = null; });
     setTimeout(function () {
-      if (!$('entryNick').value) $('entryNick').focus();
-      else if (roomInfo.has_password || unknown) $('entryPw').focus();
+      if (!getSavedNickname()) {
+        $('entryErr').textContent = $('entryErr').textContent || '설정에서 내 닉네임을 먼저 저장해 주세요.';
+        return;
+      }
+      if (needPw) $('entryPw').focus();
     }, 160);
   }
 
   $('entryBtn').addEventListener('click', function () {
     if (!entryState) return;
-    var nickname = $('entryNick').value.trim();
+    var nickname = getSavedNickname();
     var pw = $('entryPw').value.trim();
     $('entryErr').textContent = '';
-    if (!nickname) { $('entryErr').textContent = '닉네임을 입력해 주세요.'; $('entryNick').focus(); return; }
-    if (entryState.hasPassword && pw && !/^[0-9]{4,8}$/.test(pw)) {
-      $('entryErr').textContent = '비밀번호는 숫자 4~8자리입니다.'; $('entryPw').focus(); return;
+    if (!nickname) { $('entryErr').textContent = '설정에서 내 닉네임을 먼저 저장해 주세요.'; renderEntryNickLine(); return; }
+    if (entryState.hasPassword && !isMaster) {
+      if (!pw) { $('entryErr').textContent = '비밀번호를 입력해 주세요.'; $('entryPw').focus(); return; }
+      if (!/^[0-9]{4,8}$/.test(pw)) { $('entryErr').textContent = '비밀번호는 숫자 4~8자리입니다.'; $('entryPw').focus(); return; }
     }
     var btn = this;
     btn.disabled = true; btn.textContent = '입장 중';
     var saved = getSavedRecord(entryState.roomId);
     var ownerToken = (saved && saved.owner_token) || '';
-    callApi({
-      action: 'join_room', room_id: entryState.roomId, nickname: nickname,
-      password: pw, owner_token: ownerToken, announce: true
-    }).then(function (data) {
+    var body = { action: 'join_room', room_id: entryState.roomId, nickname: nickname, password: pw, owner_token: ownerToken, announce: true };
+    if (masterField()) body.master_key = masterField();
+    callApi(body).then(function (data) {
       var rec = {
         room_id: data.room.room_id, title: data.room.title, nickname: nickname,
         password: pw, owner_token: data.owner_verified ? ownerToken : ''
       };
       saveRoomRecord(rec);
-      saveNickname(nickname);
       enterRoom(data, rec);
     }).catch(function (e) {
       if (e.code === 'wrong_password') { $('entryErr').textContent = '비밀번호가 맞지 않아요.'; }
@@ -1501,9 +2209,9 @@ button { font-family: inherit; }
   /* ---------------- 새 방 만들기 시트 ---------------- */
   function openCreateSheet() {
     if (createBackdrop.classList.contains('open')) return;
+    renderCreateNickLine();
     createBackdrop.classList.add('open');
     pushLayer('create', function () { createBackdrop.classList.remove('open'); });
-    $('newNick').value = getSavedNickname() || '';
     $('createErr').textContent = '';
     setTimeout(function () {
       if (!$('newTitle').value) $('newTitle').focus();
@@ -1528,22 +2236,23 @@ button { font-family: inherit; }
 
   $('createBtn').addEventListener('click', function () {
     var title = $('newTitle').value.trim();
-    var nickname = $('newNick').value.trim();
+    var nickname = getSavedNickname();
     var pw = createPrivate ? $('newPw').value.trim() : '';
     $('createErr').textContent = '';
-    if (!nickname) { $('createErr').textContent = '닉네임을 입력해 주세요.'; $('newNick').focus(); return; }
+    if (!nickname) { $('createErr').textContent = '설정에서 내 닉네임을 먼저 저장해 주세요.'; renderCreateNickLine(); return; }
     if (createPrivate && !/^[0-9]{4,8}$/.test(pw)) {
       $('createErr').textContent = '비밀번호는 숫자 4~8자리로 입력해 주세요.'; $('newPw').focus(); return;
     }
     var btn = this;
     btn.disabled = true;
-    callApi({ action: 'create_room', title: title, nickname: nickname, password: pw }).then(function (data) {
+    var body = { action: 'create_room', title: title, nickname: nickname, password: pw };
+    if (masterField()) body.master_key = masterField();
+    callApi(body).then(function (data) {
       var rec = {
         room_id: data.room.room_id, title: data.room.title, nickname: nickname,
         password: pw, owner_token: data.owner_token
       };
       saveRoomRecord(rec);
-      saveNickname(nickname);
       $('newTitle').value = '';
       $('newPw').value = '';
       setCreatePrivate(false);
@@ -1560,9 +2269,12 @@ button { font-family: inherit; }
       title: data.room.title,
       nickname: rec.nickname,
       password: rec.password || '',
-      owner_token: rec.owner_token || ''
+      owner_token: rec.owner_token || '',
+      owner_name: data.room.owner_name || data.owner_name || ''
     };
+    ownerName = room.owner_name;
     isOwner = justCreated ? true : (data.owner_verified === true);
+    if (data.is_master === true) isMaster = true;
     hasPassword = data.room.has_password === true;
     settings = data.settings;
     pinValue = data.pin_text || '';
@@ -1580,6 +2292,7 @@ button { font-family: inherit; }
     applySettingsUI();
     renderParticipants();
     updatePin();
+    updatePinEditVisibility();
 
     resetLayersAndHistory(location.pathname);
     homeScreen.classList.add('hidden');
@@ -1594,10 +2307,12 @@ button { font-family: inherit; }
     chatScreen.classList.add('hidden');
     homeScreen.classList.remove('hidden');
     room = null;
+    ownerName = '';
     settings = null;
     messages = [];
     participants = [];
     memberCount = 0;
+    isOwner = false;
     loadRoomList(false);
   }
 
@@ -1623,6 +2338,21 @@ button { font-family: inherit; }
       }
     }
     return added;
+  }
+
+  function rerenderFeed() {
+    if (!room) return;
+    var all = messages.slice();
+    feed.innerHTML = '';
+    lastDayKey = '';
+    seen = {};
+    messages = [];
+    all.forEach(function (m) {
+      seen[m.msg_id] = true;
+      messages.push(m);
+      appendMessageNode(m);
+    });
+    feed.scrollTop = feed.scrollHeight;
   }
 
   function escapeRegExp(s) {
@@ -1690,6 +2420,193 @@ button { font-family: inherit; }
     return String(name || '?').charAt(0);
   }
 
+  /* ---------------- 첨부 미디어 ---------------- */
+  function parseMedia(text) {
+    var s = String(text == null ? '' : text);
+    var m = s.match(/^\[\[ATOK_MEDIA:(\{[\s\S]*?\})\]\]\s*([\s\S]*)$/);
+    if (!m) return null;
+    try {
+      var meta = JSON.parse(m[1]);
+      if (!meta || typeof meta !== 'object') return null;
+      return { meta: meta, caption: String(m[2] || '').trim() };
+    } catch (e) { return null; }
+  }
+
+  function buildFileRow(meta, icon, openHref, downloadHref) {
+    var row = document.createElement('div');
+    row.className = 'media-file';
+    var ic = document.createElement('span');
+    ic.className = 'media-ico';
+    ic.textContent = icon;
+    var info = document.createElement('div');
+    info.className = 'media-info';
+    var nm = document.createElement('div');
+    nm.className = 'media-name';
+    nm.textContent = meta.name || '파일';
+    var sz = document.createElement('div');
+    sz.className = 'media-size';
+    sz.textContent = formatBytes(meta.size);
+    info.appendChild(nm);
+    info.appendChild(sz);
+    row.appendChild(ic);
+    row.appendChild(info);
+
+    var links = document.createElement('div');
+    links.className = 'media-links';
+    if (openHref) {
+      var a = document.createElement('a');
+      a.className = 'media-open';
+      a.href = openHref;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = '열기';
+      links.appendChild(a);
+    }
+    if (downloadHref) {
+      var d = document.createElement('a');
+      d.className = 'media-open';
+      d.href = downloadHref;
+      d.target = '_blank';
+      d.rel = 'noopener';
+      d.textContent = '다운로드';
+      links.appendChild(d);
+    }
+    row.appendChild(links);
+    return row;
+  }
+
+  function buildMediaNode(media) {
+    var meta = media.meta || {};
+    var kind = meta.kind || 'file';
+    var wrap = document.createElement('div');
+    wrap.className = 'media media-' + kind;
+    if (kind === 'image') {
+      var img = document.createElement('img');
+      img.className = 'media-img';
+      img.alt = meta.name || '사진';
+      img.loading = 'lazy';
+      img.src = meta.img || meta.thumb || meta.url || '';
+      img.addEventListener('error', function () {
+        if (img.src !== meta.thumb && meta.thumb) { img.src = meta.thumb; }
+        else if (img.src !== meta.url && meta.url) { img.src = meta.url; }
+      });
+      img.addEventListener('click', function () { openViewer(media); });
+      wrap.appendChild(img);
+    } else if (kind === 'video') {
+      var v = document.createElement('video');
+      v.className = 'media-video';
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = 'metadata';
+      v.src = meta.direct || meta.url || '';
+      wrap.appendChild(v);
+      wrap.appendChild(buildFileRow(meta, '🎬', meta.url, meta.direct));
+    } else {
+      wrap.appendChild(buildFileRow(meta, '📎', meta.url, meta.direct));
+    }
+    return wrap;
+  }
+
+  function fillBubble(bub, m, media) {
+    if (!media) {
+      appendRichText(bub, m.text);
+      return;
+    }
+    bub.appendChild(buildMediaNode(media));
+    if (media.caption) {
+      var cap = document.createElement('div');
+      cap.className = 'media-caption';
+      appendRichText(cap, media.caption);
+      bub.appendChild(cap);
+    }
+  }
+
+  function openViewer(media) {
+    if (!media || !media.meta) return;
+    viewerMeta = media;
+    var meta = media.meta;
+    $('viewerTitle').textContent = meta.name || '사진';
+    $('viewerImg').src = meta.img || meta.thumb || meta.url || '';
+    $('viewerOpenLink').href = meta.url || meta.direct || '#';
+    if (viewerBackdrop.classList.contains('open')) return;
+    viewerBackdrop.classList.add('open');
+    pushLayer('viewer', function () { viewerBackdrop.classList.remove('open'); viewerMeta = null; });
+  }
+  $('viewerImg').addEventListener('error', function () {
+    var meta = viewerMeta && viewerMeta.meta;
+    if (!meta) return;
+    if (this.src !== meta.thumb && meta.thumb) { this.src = meta.thumb; }
+    else if (this.src !== meta.url && meta.url) { this.src = meta.url; }
+  });
+  $('viewerBody').addEventListener('click', function (e) {
+    if (e.target === this) closeTopLayer();
+  });
+
+  /* ---------------- 메시지 삭제 (방장 · 주인) ---------------- */
+  function attachLongPress(el, handler) {
+    if (!el) return;
+    var timer = null;
+    var start = function (e) {
+      if (e.touches && e.touches.length > 1) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { timer = null; try { handler(); } catch (err) {} }, 650);
+    };
+    var cancel = function () { if (timer) { clearTimeout(timer); timer = null; } };
+    el.addEventListener('touchstart', start, { passive: true });
+    el.addEventListener('touchmove', cancel, { passive: true });
+    el.addEventListener('touchend', cancel);
+    el.addEventListener('touchcancel', cancel);
+    el.addEventListener('contextmenu', function (e) { e.preventDefault(); handler(); });
+  }
+
+  function deleteMessageFlow(m, node) {
+    if (!room || !canManageRoom()) return;
+    openConfirm({
+      title: '메시지 삭제',
+      message: '이 메시지를 삭제할까요?\n삭제한 내용은 복구할 수 없어요.',
+      okLabel: '삭제',
+      danger: true,
+      onOk: function () {
+        var body = { action: 'delete_message', room_id: room.room_id, msg_id: m.msg_id, owner_token: room.owner_token || '' };
+        if (masterField()) body.master_key = masterField();
+        callApi(body).then(function () {
+          removeMessageFromView(m.msg_id, node);
+          showToast('메시지를 삭제했어요');
+        }).catch(function (e) {
+          if (e && e.code === 'message_not_found') {
+            removeMessageFromView(m.msg_id, node);
+            showToast('이미 삭제된 메시지였어요');
+          } else if (e && e.code === 'forbidden') {
+            showToast('방장과 주인만 메시지를 삭제할 수 있어요');
+          } else {
+            showToast('메시지를 삭제하지 못했어요');
+          }
+        });
+      }
+    });
+  }
+
+  function removeMessageFromView(msgId, node) {
+    if (node && node.parentNode) node.parentNode.removeChild(node);
+    messages = messages.filter(function (x) { return x.msg_id !== msgId; });
+    try { delete seen[msgId]; } catch (e) { seen[msgId] = undefined; }
+  }
+
+  function addDelBtn(parent, m, node) {
+    if (!canManageRoom()) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'msg-del-btn';
+    b.title = '메시지 삭제';
+    b.setAttribute('aria-label', '메시지 삭제');
+    b.textContent = '✕';
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      deleteMessageFlow(m, node);
+    });
+    parent.appendChild(b);
+  }
+
   function appendMessageNode(m) {
     var dk = dayKey(m.created_at);
     if (dk !== lastDayKey) {
@@ -1701,25 +2618,40 @@ button { font-family: inherit; }
     }
 
     if (m.sender_type === 'sys') {
+      var sw = document.createElement('div');
+      sw.className = 'sys-wrap';
       var s = document.createElement('div');
       s.className = 'sys-note';
       s.textContent = m.text;
-      feed.appendChild(s);
+      sw.appendChild(s);
+      addDelBtn(sw, m, sw);
+      feed.appendChild(sw);
       return false;
     }
 
     var isHuman = m.sender_type === 'human';
     var isMine = isHuman && room && m.sender_name === room.nickname;
-    var mentionedMe = isHuman && !isMine && room && room.nickname ? textMentionsName(m.text, room.nickname) : false;
+    var media = isHuman ? parseMedia(m.text) : null;
+    var plain = media ? media.caption : m.text;
+    var mentionedMe = isHuman && !isMine && room && room.nickname ? textMentionsName(plain, room.nickname) : false;
 
     if (isMine) {
       var rowMe = document.createElement('div');
       rowMe.className = 'row me';
+      rowMe.setAttribute('data-msg-id', String(m.msg_id));
+      var colMe = document.createElement('div');
+      colMe.className = 'msg-col';
+      if (isCrownedName(room.nickname)) {
+        var mineSender = document.createElement('div');
+        mineSender.className = 'sender me-sender';
+        mineSender.textContent = '👑 ' + room.nickname;
+        colMe.appendChild(mineSender);
+      }
       var bl = document.createElement('div');
       bl.className = 'bubble-line';
       var bub = document.createElement('div');
-      bub.className = 'bubble';
-      appendRichText(bub, m.text);
+      bub.className = 'bubble' + (media ? ' media-bubble' : '');
+      fillBubble(bub, m, media);
       var meta = document.createElement('div');
       meta.className = 'meta';
       var tm = document.createElement('span');
@@ -1727,7 +2659,10 @@ button { font-family: inherit; }
       meta.appendChild(tm);
       bl.appendChild(bub);
       bl.appendChild(meta);
-      rowMe.appendChild(bl);
+      addDelBtn(bl, m, rowMe);
+      if (canManageRoom()) attachLongPress(bub, function () { deleteMessageFlow(m, rowMe); });
+      colMe.appendChild(bl);
+      rowMe.appendChild(colMe);
       feed.appendChild(rowMe);
       return false;
     }
@@ -1735,6 +2670,7 @@ button { font-family: inherit; }
     var role = isHuman ? 'human' : m.sender_type;
     var row = document.createElement('div');
     row.className = 'row other';
+    row.setAttribute('data-msg-id', String(m.msg_id));
 
     var avatar = document.createElement('div');
     avatar.className = 'avatar ' + (role === 'gemini' || role === 'gpt' || role === 'claude' || role === 'pickle' || role === 'sum' ? role : 'human');
@@ -1760,18 +2696,27 @@ button { font-family: inherit; }
         rb.textContent = parsedAi.role;
         sender.appendChild(rb);
       }
-    } else if (mentionedMe) {
-      var mb = document.createElement('span');
-      mb.className = 'mention-badge';
-      mb.textContent = '나 호출';
-      sender.appendChild(mb);
+    } else {
+      if (isCrownedName(m.sender_name)) {
+        var cw = document.createElement('span');
+        cw.className = 'crown-badge';
+        cw.textContent = '👑';
+        cw.title = '방장';
+        sender.appendChild(cw);
+      }
+      if (mentionedMe) {
+        var mb = document.createElement('span');
+        mb.className = 'mention-badge';
+        mb.textContent = '나 호출';
+        sender.appendChild(mb);
+      }
     }
 
     var bl2 = document.createElement('div');
     bl2.className = 'bubble-line';
     var bub2 = document.createElement('div');
-    bub2.className = 'bubble';
-    if (isHuman) appendRichText(bub2, m.text);
+    bub2.className = 'bubble' + (media ? ' media-bubble' : '');
+    if (isHuman) fillBubble(bub2, m, media);
     else bub2.textContent = parsedAi.body;
     if (mentionedMe) bub2.classList.add('me-mention');
     var meta2 = document.createElement('div');
@@ -1781,6 +2726,8 @@ button { font-family: inherit; }
     meta2.appendChild(tm2);
     bl2.appendChild(bub2);
     bl2.appendChild(meta2);
+    addDelBtn(bl2, m, row);
+    if (isHuman && canManageRoom()) attachLongPress(bub2, function () { deleteMessageFlow(m, row); });
 
     col.appendChild(sender);
     col.appendChild(bl2);
@@ -1790,14 +2737,7 @@ button { font-family: inherit; }
     return mentionedMe;
   }
 
-  /* ---------------- 참석 인원 (미니 프로필 스택 + 숫자) ---------------- */
-  function activeAiCount() {
-    if (!settings || !settings.ais) return 0;
-    var n = 0;
-    AI_ORDER.forEach(function (k) { if (settings.ais[k] && settings.ais[k].on) n++; });
-    return n;
-  }
-
+  /* ---------------- 참석 인원 (미니 프로필 스택 + 숫자 + 👑) ---------------- */
   function renderParticipants() {
     var box = $('avatarStack');
     box.innerHTML = '';
@@ -1819,11 +2759,26 @@ button { font-family: inherit; }
       a.className = 'mini-avatar ' + (p.type === 'human' ? 'human' : p.type);
       if (p.type === 'human') a.style.background = colorFor(p.name);
       a.textContent = avatarLetter(p.type === 'human' ? 'human' : p.type, p.name);
-      a.title = p.name || '';
-      box.appendChild(a);
+      var crowned = p.type === 'human' && (p.owner === true || isCrownedName(p.name));
+      a.title = (crowned ? '👑 ' : '') + (p.name || '');
+      if (crowned) {
+        var wrap = document.createElement('span');
+        wrap.className = 'mini-wrap';
+        wrap.appendChild(a);
+        var mic = document.createElement('span');
+        mic.className = 'mini-crown';
+        mic.textContent = '👑';
+        wrap.appendChild(mic);
+        box.appendChild(wrap);
+      } else {
+        box.appendChild(a);
+      }
     });
     $('roomCount').textContent = String(count);
-    $('participantsBox').title = list.map(function (p) { return p.name; }).join(', ');
+    $('participantsBox').title = list.map(function (p) {
+      var crown = p.type === 'human' && (p.owner === true || isCrownedName(p.name)) ? '👑 ' : '';
+      return crown + p.name;
+    }).join(', ');
   }
 
   function updateHeader() {
@@ -1833,6 +2788,15 @@ button { font-family: inherit; }
 
   function updatePin() {
     pinText.textContent = pinValue || '아직 고정된 결론이 없어요';
+  }
+
+  function updatePinEditVisibility() {
+    var show = !!(room && canManageRoom());
+    $('pinEditBtn').classList.toggle('hidden', !show);
+    roomTitle.style.cursor = show ? 'pointer' : '';
+    roomTitle.title = show ? '방 제목·고정 핀 수정' : '';
+    var eb = $('editRoomBtn');
+    if (eb) eb.disabled = !show;
   }
 
   /* ---------------- 설정 UI ---------------- */
@@ -1851,6 +2815,7 @@ button { font-family: inherit; }
 
   function applySettingsUI() {
     if (!settings) return;
+    var manage = canManageRoom();
     $('modePickValue').textContent = MODE_LABELS[settings.roomMode] || '';
     $('lenPickValue').textContent = LEN_LABELS[settings.roomLen] || '';
     setGuard($('crossRefToggle'), settings.crossRefOn);
@@ -1858,13 +2823,14 @@ button { font-family: inherit; }
     setGuard($('costGuardToggle'), settings.costGuardOn);
     setSwitch($('pwToggle'), hasPassword);
     setSwitch($('guestAiToggle'), settings.guestAiOn);
-    ['pwToggle', 'guestAiToggle'].forEach(function (id) { $(id).disabled = !isOwner; });
+    ['pwToggle', 'guestAiToggle'].forEach(function (id) { $(id).disabled = !manage; });
     $('sharedRule').value = settings.sharedRule || '';
-    $('sharedRule').disabled = !isOwner;
-    $('saveRuleBtn').disabled = !isOwner;
+    $('sharedRule').disabled = !manage;
+    $('saveRuleBtn').disabled = !manage;
     $('inviteLinkText').textContent = inviteUrl();
     renderAiToggles();
     updateHeader();
+    updatePinEditVisibility();
   }
 
   function setGuard(el, on) {
@@ -1902,9 +2868,9 @@ button { font-family: inherit; }
       sw.type = 'button';
       sw.className = 'switch' + (ai.on ? ' on' : '');
       sw.textContent = ai.on ? 'ON' : 'OFF';
-      sw.disabled = !isOwner;
+      sw.disabled = !canManageRoom();
       sw.addEventListener('click', function () {
-        if (!isOwner) { showToast('방장만 바꿀 수 있어요'); return; }
+        if (!canManageRoom()) { showToast('방장만 바꿀 수 있어요'); return; }
         var next = JSON.parse(JSON.stringify(settings.ais || {}));
         if (!next[key]) next[key] = { on: false };
         next[key].on = !next[key].on;
@@ -1917,8 +2883,18 @@ button { font-family: inherit; }
     });
   }
 
+  function buildUpdateBody(extra) {
+    var body = { action: 'update_settings', room_id: room.room_id, owner_token: room.owner_token || '', nickname: room.nickname };
+    if (extra) {
+      Object.keys(extra).forEach(function (k) { body[k] = extra[k]; });
+    }
+    if (masterField()) body.master_key = masterField();
+    return body;
+  }
+
   function saveSettings(patch, label) {
-    if (!isOwner) { showToast('방장만 바꿀 수 있어요'); applySettingsUI(); return; }
+    if (!room || !settings) return;
+    if (!canManageRoom()) { showToast('방장만 바꿀 수 있어요'); applySettingsUI(); return; }
     var nextSettings = JSON.parse(JSON.stringify(settings));
     if (patch) {
       Object.keys(patch).forEach(function (k) { nextSettings[k] = patch[k]; });
@@ -1926,14 +2902,11 @@ button { font-family: inherit; }
     var prev = JSON.stringify(settings);
     settings = nextSettings;
     applySettingsUI();
-    var body = {
-      action: 'update_settings', room_id: room.room_id, owner_token: room.owner_token,
-      nickname: room.nickname, settings: nextSettings
-    };
-    callApi(body).then(function (data) {
+    callApi(buildUpdateBody({ settings: nextSettings })).then(function (data) {
       settings = data.settings;
       pinValue = data.pin_text;
       hasPassword = data.has_password;
+      if (data.title) { room.title = data.title; roomTitle.textContent = data.title; }
       if (data.participants) { participants = data.participants; memberCount = data.member_count || participants.length; }
       applySettingsUI();
       updatePin();
@@ -1947,6 +2920,222 @@ button { font-family: inherit; }
     });
   }
 
+  /* ---------------- 내 정보 탭 (닉네임 · 주인 인증 · 백업) ---------------- */
+  function renderProfileUI() {
+    var nick = getSavedNickname();
+    $('nickViewText').textContent = nick || '미설정';
+    var showEdit = nickEditing || !nick;
+    $('nickViewRow').classList.toggle('hidden', showEdit);
+    $('nickEditRow').classList.toggle('hidden', !showEdit);
+    if (showEdit && document.activeElement !== $('nickInput')) {
+      $('nickInput').value = nick;
+    }
+    $('masterStatusText').textContent = isMaster ? '👑 주인 인증됨' : '미인증';
+    $('masterManageBtn').textContent = isMaster ? '관리' : '주인 인증';
+    var canBackup = isMaster && !!room;
+    $('exportJsonBtn').disabled = !canBackup;
+    $('exportTxtBtn').disabled = !canBackup;
+    $('backupNote').textContent = !room
+      ? '대화방에 들어간 뒤 주인 인증을 하면 대화 전체를 저장할 수 있어요.'
+      : (!isMaster ? '주인 인증을 하면 이 방의 대화 전체를 JSON·TXT로 저장할 수 있어요.' : '이 방의 대화 전체를 JSON 파일 또는 TXT 파일로 저장합니다.');
+  }
+
+  $('nickEditBtn').addEventListener('click', function () {
+    nickEditing = true;
+    $('nickInput').value = getSavedNickname();
+    renderProfileUI();
+    setTimeout(function () { $('nickInput').focus(); }, 60);
+  });
+  function saveNicknameFromInput() {
+    var raw = $('nickInput').value.replace(/\s+/g, ' ').trim();
+    if (!raw) { showToast('닉네임을 입력해 주세요'); $('nickInput').focus(); return; }
+    if (raw.length > 20) raw = raw.slice(0, 20);
+    $('nickInput').value = raw;
+    saveNickname(raw);
+    nickEditing = false;
+    if (room) {
+      room.nickname = raw;
+      var rec = getSavedRecord(room.room_id);
+      if (rec) { rec.nickname = raw; saveRoomRecord(rec); }
+      renderParticipants();
+      rerenderFeed();
+      updatePinEditVisibility();
+    }
+    renderProfileUI();
+    showToast('닉네임을 저장했어요');
+  }
+  $('nickSaveBtn').addEventListener('click', saveNicknameFromInput);
+  $('nickInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); saveNicknameFromInput(); }
+  });
+
+  /* ---------------- 주인 인증 / 해제 ---------------- */
+  function renderMasterDialog() {
+    $('masterAuthedBox').classList.toggle('hidden', !isMaster);
+    $('masterLoginBox').classList.toggle('hidden', isMaster);
+  }
+  function refreshMasterUI() {
+    $('masterBar').classList.toggle('hidden', !isMaster);
+    renderRoomList(false);
+    renderProfileUI();
+    if (room) {
+      renderParticipants();
+      rerenderFeed();
+      applySettingsUI();
+      updatePinEditVisibility();
+      pollOnce();
+    }
+  }
+  function openMasterDialog() {
+    if (masterBackdrop.classList.contains('open')) return;
+    $('masterErr').textContent = '';
+    $('masterKeyInput').value = '';
+    renderMasterDialog();
+    masterBackdrop.classList.add('open');
+    pushLayer('master', function () { masterBackdrop.classList.remove('open'); });
+    if (!isMaster) setTimeout(function () { try { $('masterKeyInput').focus(); } catch (e) {} }, 160);
+  }
+  function verifyStoredMaster() {
+    masterKey = getStoredMasterKey();
+    if (!masterKey) { isMaster = false; return Promise.resolve(false); }
+    return callApi({ action: 'verify_master', master_key: masterKey }).then(function (d) {
+      isMaster = d.is_master === true;
+      if (!isMaster) { masterKey = ''; setStoredMasterKey(''); }
+      return isMaster;
+    }).catch(function (e) {
+      isMaster = false;
+      masterKey = '';
+      setStoredMasterKey('');
+      if (e && e.code === 'invalid_master') {
+        showToast('저장된 주인 인증이 만료됐어요. 설정에서 다시 인증해 주세요');
+      }
+      return false;
+    });
+  }
+  $('masterAuthBtn').addEventListener('click', function () {
+    var k = $('masterKeyInput').value.trim();
+    $('masterErr').textContent = '';
+    if (!k) { $('masterErr').textContent = '주인 인증 키를 입력해 주세요.'; $('masterKeyInput').focus(); return; }
+    var btn = this;
+    btn.disabled = true; btn.textContent = '확인 중';
+    callApi({ action: 'verify_master', master_key: k }).then(function (d) {
+      if (d.is_master === true) {
+        isMaster = true;
+        masterKey = k;
+        setStoredMasterKey(k);
+        $('masterKeyInput').value = '';
+        renderMasterDialog();
+        refreshMasterUI();
+        showToast('👑 주인으로 인증됐어요');
+      }
+    }).catch(function (e) {
+      if (e && e.code === 'invalid_master') $('masterErr').textContent = '키가 맞지 않아요. 다시 확인해 주세요.';
+      else $('masterErr').textContent = '인증하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    }).then(function () {
+      btn.disabled = false; btn.textContent = '인증';
+    });
+  });
+  $('masterLogoutBtn').addEventListener('click', function () {
+    isMaster = false;
+    masterKey = '';
+    setStoredMasterKey('');
+    $('masterKeyInput').value = '';
+    renderMasterDialog();
+    refreshMasterUI();
+    showToast('주인 인증을 해제했어요');
+  });
+
+  /* ---------------- 대화 백업 저장 (주인 전용) ---------------- */
+  function mediaToPlainText(text) {
+    var p = parseMedia(text);
+    if (!p) return String(text == null ? '' : text);
+    var k = p.meta.kind;
+    var label = k === 'image' ? '사진' : (k === 'video' ? '동영상' : '파일');
+    return '[' + label + ': ' + (p.meta.name || '') + '] ' + (p.meta.url || '') + (p.caption ? ' — ' + p.caption : '');
+  }
+  function buildBackupTxt(d) {
+    var lines = [];
+    lines.push('[A톡 대화 백업]');
+    lines.push('방: ' + (d.room.title || '') + ' (' + d.room.room_id + ')');
+    lines.push('방장: ' + (d.room.owner_name || '-'));
+    lines.push('내보낸 시각: ' + (d.exported_at || ''));
+    lines.push('고정 핀: ' + (d.pin_text || ''));
+    lines.push('');
+    (d.messages || []).forEach(function (m) {
+      var who = m.sender_type === 'sys' ? '[안내]' : (m.sender_name || m.sender_type);
+      lines.push('[' + (m.created_at || '') + '] ' + who + ': ' + mediaToPlainText(m.text));
+    });
+    return lines.join('\n');
+  }
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { document.body.removeChild(a); } catch (e) {}
+      try { URL.revokeObjectURL(url); } catch (e) {}
+    }, 1500);
+  }
+  function exportBackup(format) {
+    if (!room) { showToast('대화방에서 저장할 수 있어요'); return; }
+    if (!isMaster) { showToast('주인만 대화 백업을 저장할 수 있어요'); return; }
+    showToast('대화 백업을 준비하는 중…');
+    callApi({ action: 'export_room', room_id: room.room_id, master_key: masterField() }).then(function (d) {
+      var now = new Date();
+      var stamp = '' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + '-' + pad2(now.getHours()) + pad2(now.getMinutes());
+      var safeTitle = String(room.title || 'A톡').replace(/[\\/:*?"<>|]/g, '_').slice(0, 30);
+      var base = 'A톡_' + safeTitle + '_' + room.room_id + '_' + stamp;
+      if (format === 'txt') {
+        downloadBlob(new Blob([buildBackupTxt(d)], { type: 'text/plain;charset=utf-8' }), base + '.txt');
+      } else {
+        downloadBlob(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json;charset=utf-8' }), base + '.json');
+      }
+      showToast('대화 백업을 저장했어요');
+    }).catch(function (e) {
+      if (e && e.code === 'forbidden') showToast('주인만 대화 백업을 저장할 수 있어요');
+      else showToast('백업을 저장하지 못했어요');
+    });
+  }
+  $('exportJsonBtn').addEventListener('click', function () { exportBackup('json'); });
+  $('exportTxtBtn').addEventListener('click', function () { exportBackup('txt'); });
+
+  /* ---------------- 방 제목 · 고정 핀 직접 수정 ---------------- */
+  function openEditRoom() {
+    if (!room) return;
+    if (!canManageRoom()) { showToast('방장만 바꿀 수 있어요'); return; }
+    if (editRoomBackdrop.classList.contains('open')) return;
+    $('editRoomTitle').value = room.title || '';
+    $('editRoomPin').value = pinValue || '';
+    $('editRoomErr').textContent = '';
+    editRoomBackdrop.classList.add('open');
+    pushLayer('editroom', function () { editRoomBackdrop.classList.remove('open'); });
+  }
+  $('editRoomSaveBtn').addEventListener('click', function () {
+    if (!room || !canManageRoom()) return;
+    var t = $('editRoomTitle').value.trim();
+    var pin = $('editRoomPin').value.trim();
+    $('editRoomErr').textContent = '';
+    if (!t) { $('editRoomErr').textContent = '방 제목을 입력해 주세요.'; $('editRoomTitle').focus(); return; }
+    callApi(buildUpdateBody({ title: t, pin_text: pin })).then(function (d) {
+      if (d.title) { room.title = d.title; roomTitle.textContent = d.title; }
+      pinValue = (d.pin_text !== undefined) ? d.pin_text : pin;
+      updatePin();
+      if (d.participants) { participants = d.participants; memberCount = d.member_count || participants.length; }
+      renderParticipants();
+      closeTopLayer();
+      showToast('방 제목과 고정 핀을 저장했어요');
+    }).catch(function (e) {
+      if (e && e.code === 'forbidden') $('editRoomErr').textContent = '방장만 바꿀 수 있어요.';
+      else $('editRoomErr').textContent = '저장하지 못했어요.';
+    });
+  });
+  $('pinEditBtn').addEventListener('click', openEditRoom);
+  roomTitle.addEventListener('click', function () { if (room && canManageRoom()) openEditRoom(); });
+  $('editRoomBtn').addEventListener('click', openEditRoom);
+
   /* ---------------- 시트 열기/닫기 ---------------- */
   function openTab(tabName) {
     document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === tabName); });
@@ -1955,14 +3144,28 @@ button { font-family: inherit; }
 
   function openSettings(tabName) {
     if (settingsBackdrop.classList.contains('open')) return;
-    openTab(tabName || 'allai');
-    applySettingsUI();
+    var tabsEl = $('settingsTabs');
+    if (!room) {
+      tabsEl.classList.add('hidden');
+      openTab('profile');
+    } else {
+      tabsEl.classList.remove('hidden');
+      openTab(tabName || 'profile');
+    }
+    nickEditing = false;
+    renderProfileUI();
+    if (room) applySettingsUI();
     settingsBackdrop.classList.add('open');
     pushLayer('settings', function () { settingsBackdrop.classList.remove('open'); });
-    if (!isOwner) showToast('방장만 바꿀 수 있어요');
+    if (room && !canManageRoom()) showToast('방장만 바꿀 수 있어요');
+    setTimeout(function () {
+      if (!$('nickEditRow').classList.contains('hidden')) { try { $('nickInput').focus(); } catch (e) {} }
+    }, 180);
   }
 
-  $('openSettingsBtn').addEventListener('click', function () { openSettings('allai'); });
+  $('homeSettingsBtn').addEventListener('click', function () { openSettings('profile'); });
+  $('openSettingsBtn').addEventListener('click', function () { openSettings('profile'); });
+  $('masterManageBtn').addEventListener('click', openMasterDialog);
   $('closeSheetBtn').addEventListener('click', function () { closeTopLayer(); });
   settingsBackdrop.addEventListener('click', function (e) { if (e.target === settingsBackdrop) closeTopLayer(); });
   document.querySelectorAll('.tab-btn').forEach(function (b) {
@@ -1986,11 +3189,16 @@ button { font-family: inherit; }
   inviteBackdrop.addEventListener('click', function (e) { if (e.target === inviteBackdrop) closeTopLayer(); });
   radioBackdrop.addEventListener('click', function (e) { if (e.target === radioBackdrop) closeTopLayer(); });
   pwBackdrop.addEventListener('click', function (e) { if (e.target === pwBackdrop) closeTopLayer(); });
+  emojiBackdrop.addEventListener('click', function (e) { if (e.target === emojiBackdrop) closeTopLayer(); });
+  masterBackdrop.addEventListener('click', function (e) { if (e.target === masterBackdrop) closeTopLayer(); });
+  editRoomBackdrop.addEventListener('click', function (e) { if (e.target === editRoomBackdrop) closeTopLayer(); });
+  confirmBackdrop.addEventListener('click', function (e) { if (e.target === confirmBackdrop) closeTopLayer(); });
+  viewerBackdrop.addEventListener('click', function (e) { if (e.target === viewerBackdrop) closeTopLayer(); });
 
   /* ---------------- 라디오 선택창 (답변 방식 / 답변 길이) ---------------- */
   function openRadio(key) {
     if (!settings) return;
-    if (!isOwner) { showToast('방장만 바꿀 수 있어요'); return; }
+    if (!canManageRoom()) { showToast('방장만 바꿀 수 있어요'); return; }
     var isMode = key === 'roomMode';
     radioState = {
       key: key,
@@ -2043,7 +3251,7 @@ button { font-family: inherit; }
   /* ---------------- 설정 조작 ---------------- */
   function bindGuard(id, key, label) {
     $(id).addEventListener('click', function () {
-      if (!isOwner || !settings) { showToast('방장만 바꿀 수 있어요'); return; }
+      if (!canManageRoom() || !settings) { showToast('방장만 바꿀 수 있어요'); return; }
       var patch = {};
       patch[key] = !settings[key];
       saveSettings(patch, label);
@@ -2054,17 +3262,17 @@ button { font-family: inherit; }
   bindGuard('costGuardToggle', 'costGuardOn', '비용 절약 가드');
 
   $('guestAiToggle').addEventListener('click', function () {
-    if (!isOwner || !settings) { showToast('방장만 바꿀 수 있어요'); return; }
+    if (!canManageRoom() || !settings) { showToast('방장만 바꿀 수 있어요'); return; }
     saveSettings({ guestAiOn: !settings.guestAiOn }, '초대자 AI 호출');
   });
 
   $('saveRuleBtn').addEventListener('click', function () {
-    if (!isOwner) { showToast('방장만 바꿀 수 있어요'); return; }
+    if (!canManageRoom()) { showToast('방장만 바꿀 수 있어요'); return; }
     saveSettings({ sharedRule: $('sharedRule').value }, '방 공통 규칙');
   });
 
   /* 방 비밀번호: 다이얼로그로 입력/해제 */
-  var pwDialogMode = 'on'; // 'on' | 'off'
+  var pwDialogMode = 'on';
   function openPwDialog(mode) {
     pwDialogMode = mode;
     $('pwDialogTitle').textContent = mode === 'off' ? '방 비밀번호 끄기' : '방 비밀번호 설정';
@@ -2077,18 +3285,15 @@ button { font-family: inherit; }
     if (mode === 'on') setTimeout(function () { $('pwDialogInput').focus(); }, 160);
   }
   $('pwToggle').addEventListener('click', function () {
-    if (!isOwner) { showToast('방장만 바꿀 수 있어요'); return; }
-    if (hasPassword) {
-      // 비밀번호 끄기: 확인 다이얼로그 없이 바로 해제 (실수 방지를 위해 한 번 더 물음)
-      openPwDialog('off');
-    } else {
-      openPwDialog('on');
-    }
+    if (!canManageRoom()) { showToast('방장만 바꿀 수 있어요'); return; }
+    if (hasPassword) openPwDialog('off');
+    else openPwDialog('on');
   });
   $('pwDialogSave').addEventListener('click', function () {
+    if (!room) return;
     $('pwDialogErr').textContent = '';
     if (pwDialogMode === 'off') {
-      callApi({ action: 'update_settings', room_id: room.room_id, owner_token: room.owner_token, nickname: room.nickname, password: '' }).then(function (d) {
+      callApi(buildUpdateBody({ password: '' })).then(function (d) {
         hasPassword = d.has_password;
         if (room) room.password = '';
         if (d.participants) { participants = d.participants; memberCount = d.member_count || participants.length; }
@@ -2100,7 +3305,7 @@ button { font-family: inherit; }
     }
     var pw = $('pwDialogInput').value.trim();
     if (!/^[0-9]{4,8}$/.test(pw)) { $('pwDialogErr').textContent = '숫자 4~8자리로 입력해 주세요.'; $('pwDialogInput').focus(); return; }
-    callApi({ action: 'update_settings', room_id: room.room_id, owner_token: room.owner_token, nickname: room.nickname, password: pw }).then(function (d) {
+    callApi(buildUpdateBody({ password: pw })).then(function (d) {
       hasPassword = d.has_password;
       if (room) room.password = pw;
       if (d.participants) { participants = d.participants; memberCount = d.member_count || participants.length; }
@@ -2141,7 +3346,7 @@ button { font-family: inherit; }
     });
   });
 
-  /* ---------------- + 초대 시트 ---------------- */
+  /* ---------------- + 첨부·초대 시트 ---------------- */
   function setMentionTarget(target) {
     mentionTarget = target;
     document.querySelectorAll('#mentionBar .chip').forEach(function (c) {
@@ -2168,6 +3373,7 @@ button { font-family: inherit; }
     pushLayer('invite', function () { inviteBackdrop.classList.remove('open'); });
   }
   $('plusBtn').addEventListener('click', openInvite);
+  $('closeInviteBtn').addEventListener('click', function () { closeTopLayer(); });
 
   document.querySelectorAll('#inviteBackdrop .invite-ai').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -2190,7 +3396,7 @@ button { font-family: inherit; }
           closeTopLayer();
           showToast((nm ? nm + ' 님 ' : '') + '연락처를 선택했어요. 입력란의 초대 문구를 보내 주세요');
         }
-      }).catch(function () { /* 사용자가 닫음 */ });
+      }).catch(function () {});
     } else {
       showToast('이 브라우저는 연락처 선택을 지원하지 않아요. 공유하기·문자·링크 복사를 이용해 주세요');
     }
@@ -2203,7 +3409,7 @@ button { font-family: inherit; }
     if (navigator.share) {
       navigator.share({ title: 'A톡 초대', text: text, url: inviteUrl() }).then(function () {
         closeTopLayer();
-      }).catch(function () { /* 취소 포함 */ });
+      }).catch(function () {});
     } else {
       copyText(text + '\n' + inviteUrl()).then(function (ok) {
         showToast(ok ? '공유 기능이 없어 초대 문구를 복사했어요' : '공유를 지원하지 않아요');
@@ -2225,6 +3431,163 @@ button { font-family: inherit; }
     setMentionTarget('none');
     fillInviteInput();
     $('smsInviteBtn').setAttribute('href', 'sms:?body=' + encodeURIComponent(buildInviteText() + '\n' + inviteUrl()));
+  });
+
+  /* ---------------- 이모티콘 피커 ---------------- */
+  function buildEmojiGrid() {
+    var box = $('emojiGrid');
+    box.innerHTML = '';
+    EMOJIS.forEach(function (em) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'emoji-btn';
+      b.textContent = em;
+      b.setAttribute('aria-label', '이모티콘 ' + em);
+      b.addEventListener('click', function () { tapEmoji(em); });
+      box.appendChild(b);
+    });
+  }
+  function openEmojiPicker() {
+    if (!room) return;
+    if (emojiBackdrop.classList.contains('open')) return;
+    buildEmojiGrid();
+    emojiBackdrop.classList.add('open');
+    pushLayer('emoji', function () { emojiBackdrop.classList.remove('open'); });
+  }
+  function tapEmoji(em) {
+    // 이모티콘 피커와 그 아래 + 시트를 함께 닫고(대화방은 유지) 바로 전송
+    var targetDepth = Math.max(1, layers.length - 2);
+    closeToDepth(targetDepth);
+    sendText(em, 'none');
+  }
+  $('pickEmojiBtn').addEventListener('click', openEmojiPicker);
+  $('closeEmojiBtn').addEventListener('click', function () { closeTopLayer(); });
+
+  /* ---------------- 사진 · 동영상 · 첨부파일 업로드 ---------------- */
+  function readFileAsDataURL(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(fr.result); };
+      fr.onerror = function () { reject(new Error('read_failed')); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var maxDim = 1280;
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          if (!w || !h) { throw new Error('bad_image'); }
+          var scale = Math.min(1, maxDim / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale));
+          var ch = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          try { URL.revokeObjectURL(url); } catch (e) {}
+          var baseName = String(file.name || 'photo').replace(/\.[^.]+$/, '');
+          resolve({ dataUrl: dataUrl, mimeType: 'image/jpeg', name: baseName + '.jpg', width: cw, height: ch });
+        } catch (err) {
+          try { URL.revokeObjectURL(url); } catch (e) {}
+          reject(err);
+        }
+      };
+      img.onerror = function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        reject(new Error('image_decode_failed'));
+      };
+      img.src = url;
+    });
+  }
+
+  function uploadAndSend(kind, name, mimeType, dataUrl) {
+    if (!room) return Promise.resolve(false);
+    var b64 = String(dataUrl || '').split(',')[1] || '';
+    var body = {
+      action: 'upload_file', room_id: room.room_id, password: room.password || '',
+      filename: name, mimeType: mimeType, dataBase64: b64
+    };
+    if (masterField()) body.master_key = masterField();
+    return callApi(body).then(function (d) {
+      var f = d.file || {};
+      var meta = {
+        kind: kind, name: f.name || name, size: f.size || 0, mime: f.mimeType || mimeType,
+        url: f.url || '', direct: f.direct || '', thumb: f.thumb || '', img: f.img || ''
+      };
+      var marker = '[[ATOK_MEDIA:' + JSON.stringify(meta) + ']]';
+      return sendText(marker, 'none').then(function (ok) {
+        if (ok) showToast(kind === 'image' ? '사진을 보냈어요' : (kind === 'video' ? '동영상을 보냈어요' : '파일을 보냈어요'));
+        else showToast('업로드는 됐지만 메시지를 보내지 못했어요');
+        return ok;
+      });
+    }).catch(function (e) {
+      if (e && e.code === 'file_too_large') showToast('12MB 이하만 올릴 수 있어요');
+      else if (e && e.code === 'wrong_password') showToast('방 비밀번호가 바뀌어 올리지 못했어요');
+      else showToast('업로드하지 못했어요. 잠시 후 다시 시도해 주세요');
+      return false;
+    });
+  }
+
+  function closeInviteIfOpen() {
+    if (inviteBackdrop.classList.contains('open') && layers.length && layers[layers.length - 1].name === 'invite') {
+      closeTopLayer();
+    }
+  }
+
+  function handlePhotoFile(file) {
+    if (!file || !room) return;
+    if (file.size > MAX_PHOTO_BYTES) { showToast('사진은 30MB 이하만 올릴 수 있어요'); return; }
+    closeInviteIfOpen();
+    showToast('사진 업로드 중…');
+    compressImage(file).then(function (c) {
+      return uploadAndSend('image', c.name, c.mimeType, c.dataUrl);
+    }).catch(function () {
+      showToast('사진을 올리지 못했어요. 다른 사진으로 다시 시도해 주세요');
+    });
+  }
+
+  function handleLargeFile(file, kind) {
+    if (!file || !room) return;
+    var limit = kind === 'video' ? MAX_VIDEO_BYTES : MAX_FILE_BYTES;
+    var label = kind === 'video' ? '동영상' : '첨부파일';
+    if (file.size > limit) { showToast(label + '은 12MB 이하만 올릴 수 있어요'); return; }
+    if (!file.size) { showToast('빈 파일은 올릴 수 없어요'); return; }
+    closeInviteIfOpen();
+    showToast(label + ' 업로드 중…');
+    readFileAsDataURL(file).then(function (dataUrl) {
+      return uploadAndSend(kind, file.name || (kind === 'video' ? 'video.mp4' : 'file'), file.type || 'application/octet-stream', dataUrl);
+    }).catch(function () {
+      showToast(label + '을 올리지 못했어요');
+    });
+  }
+
+  $('pickPhotoBtn').addEventListener('click', function () { $('filePhoto').click(); });
+  $('pickVideoBtn').addEventListener('click', function () { $('fileVideo').click(); });
+  $('pickFileBtn').addEventListener('click', function () { $('fileAny').click(); });
+  $('filePhoto').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    handlePhotoFile(f);
+  });
+  $('fileVideo').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    handleLargeFile(f, 'video');
+  });
+  $('fileAny').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    handleLargeFile(f, 'file');
   });
 
   /* ---------------- 멘션 칩 · 입력 · 전송 ---------------- */
@@ -2251,47 +3614,72 @@ button { font-family: inherit; }
       : mentionTarget === 'pickle' ? '@피클 ' : '';
   }
 
-  function sendMessage() {
-    if (!room || sending) return;
-    var raw = msgInput.value.trim();
-    if (!raw) return;
-    var text = raw.charAt(0) === '@' ? raw : mentionPrefix() + raw;
+  function setSendingUI(on) {
+    sendBtn.disabled = !!on;
+    sendBtn.textContent = on ? '전송중' : '전송';
+    msgInput.readOnly = !!on;
+  }
 
-    sending = true;
-    sendBtn.disabled = true;
-    sendBtn.textContent = '전송중';
-    msgInput.readOnly = true;
-
-    callApi({
+  function buildSendBody(text, target) {
+    var body = {
       action: 'send',
       room_id: room.room_id,
       nickname: room.nickname,
       password: room.password || '',
       owner_token: room.owner_token || '',
       text: text,
-      mentionTarget: mentionTarget
-    }).then(function (data) {
+      mentionTarget: target
+    };
+    if (masterField()) body.master_key = masterField();
+    return body;
+  }
+
+  function applySendResult(data) {
+    if (!data) return;
+    if (data.settings) settings = data.settings;
+    if (data.pin_text !== undefined) pinValue = data.pin_text;
+    if (data.owner_name !== undefined && data.owner_name !== null) {
+      ownerName = data.owner_name;
+      if (room) room.owner_name = data.owner_name;
+    }
+    if (data.participants) { participants = data.participants; memberCount = data.member_count || participants.length; }
+    if (data.messages && data.messages.length) addMessages(data.messages, false);
+    updatePin();
+    applySettingsUI();
+    renderParticipants();
+    updatePinEditVisibility();
+  }
+
+  function sendText(text, target, onSent) {
+    if (!room || sending) return Promise.resolve(false);
+    var body = buildSendBody(text, target);
+    sending = true;
+    setSendingUI(true);
+    return callApi(body).then(function (data) {
+      if (typeof onSent === 'function') onSent();
+      applySendResult(data);
+      return true;
+    }).catch(function (e) {
+      if (e && e.code === 'wrong_password') showToast('방 비밀번호가 바뀌어 보내지 못했어요');
+      else if (e && e.code === 'room_not_found') showToast('방이 삭제되어 보내지 못했어요');
+      else showToast('메시지를 보내지 못했어요. 다시 시도해 주세요');
+      return false;
+    }).then(function (ok) {
+      sending = false;
+      setSendingUI(false);
+      try { msgInput.focus(); } catch (e) {}
+      return ok;
+    });
+  }
+
+  function sendMessage() {
+    if (!room || sending) return;
+    var raw = msgInput.value.trim();
+    if (!raw) return;
+    var text = raw.charAt(0) === '@' ? raw : mentionPrefix() + raw;
+    sendText(text, mentionTarget, function () {
       msgInput.value = '';
       msgInput.style.height = 'auto';
-      if (data.settings) settings = data.settings;
-      if (data.pin_text !== undefined) pinValue = data.pin_text;
-      if (data.participants) { participants = data.participants; memberCount = data.member_count || participants.length; }
-      addMessages(data.messages || [], false);
-      updatePin();
-      applySettingsUI();
-      renderParticipants();
-    }).catch(function (e) {
-      if (e.code === 'wrong_password') {
-        showToast('방 비밀번호가 바뀌어 보내지 못했어요');
-      } else {
-        showToast('메시지를 보내지 못했어요. 다시 시도해 주세요');
-      }
-    }).then(function () {
-      sending = false;
-      sendBtn.disabled = false;
-      sendBtn.textContent = '전송';
-      msgInput.readOnly = false;
-      msgInput.focus();
     });
   }
 
@@ -2318,25 +3706,34 @@ button { font-family: inherit; }
   function pollOnce() {
     if (!room || pollBusy) return;
     pollBusy = true;
-    callApi({
+    var prevCanManage = canManageRoom();
+    var body = {
       action: 'poll',
       room_id: room.room_id,
       after_id: lastMsgId,
       password: room.password || '',
       owner_token: room.owner_token || '',
       nickname: room.nickname || ''
-    }).then(function (d) {
+    };
+    if (masterField()) body.master_key = masterField();
+    callApi(body).then(function (d) {
       if (d.messages && d.messages.length) addMessages(d.messages, true);
       if (d.pin_text !== undefined && d.pin_text !== pinValue) { pinValue = d.pin_text; updatePin(); }
       if (d.title && d.title !== room.title) { room.title = d.title; roomTitle.textContent = d.title; }
+      if (d.owner_name !== undefined) { ownerName = d.owner_name || ''; room.owner_name = ownerName; }
       if (typeof d.has_password === 'boolean') hasPassword = d.has_password;
       if (typeof d.owner_verified === 'boolean') isOwner = d.owner_verified;
+      if (d.is_master === true) isMaster = true;
       if (d.participants) { participants = d.participants; memberCount = d.member_count || participants.length; renderParticipants(); }
       if (d.settings && JSON.stringify(d.settings) !== JSON.stringify(settings)) {
         settings = d.settings;
         applySettingsUI();
         updatePin();
         renderParticipants();
+      }
+      if (canManageRoom() !== prevCanManage) {
+        updatePinEditVisibility();
+        rerenderFeed();
       }
     }).catch(function (e) {
       if (e && (e.code === 'room_not_found' || e.code === 'wrong_password')) {
@@ -2354,17 +3751,21 @@ button { font-family: inherit; }
   (function init() {
     try { history.replaceState({ atok: true, depth: 0 }, '', location.pathname + location.search); } catch (e) {}
     setCreatePrivate(false);
+    $('masterBar').classList.toggle('hidden', true);
+    renderRoomList(false);
     var params = new URLSearchParams(location.search);
     var invite = (params.get('room') || '').trim().toUpperCase();
-    renderRoomList(false);
-    loadRoomList(false).then(function () {
+    verifyStoredMaster().then(function () {
+      $('masterBar').classList.toggle('hidden', !isMaster);
+      return loadRoomList(false);
+    }).then(function () {
       if (invite) {
         var found = null;
         for (var i = 0; i < roomsList.length; i++) {
           if (String(roomsList[i].room_id).toUpperCase() === invite) { found = roomsList[i]; break; }
         }
         var saved = getSavedRecord(invite);
-        var nick = (saved && saved.nickname) || getSavedNickname() || '';
+        var nick = getSavedNickname() || (saved && saved.nickname) || '';
         if (found) {
           openEntrySheet(found, { nickname: nick, password: '', err: '' });
         } else {
