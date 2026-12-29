@@ -1489,7 +1489,7 @@ div.room-item { cursor: pointer; }
         <div class="manual-item"><div class="manual-term">대화 백업 저장</div><div class="manual-desc">주인이 대화방에서 설정 → 내 정보의 '대화 백업 저장'을 누르면 이 방의 전체 대화를 JSON 또는 TXT 파일로 내려받습니다.</div></div>
         <div class="manual-item"><div class="manual-term">+ 첨부 · 초대</div><div class="manual-desc">대화 아래 왼쪽 + 버튼을 누르면 이모티콘·사진·동영상·첨부파일과 AI 멤버 부르기, 사람 초대 메뉴가 열립니다.</div></div>
         <div class="manual-item"><div class="manual-term">이모티콘</div><div class="manual-desc">표정·감성·업무·일상 이모티콘 70개가 들어 있습니다. 누르면 바로 전송되며 AI는 호출하지 않습니다.</div></div>
-        <div class="manual-item"><div class="manual-term">사진</div><div class="manual-desc">사진을 고르면 가로 최대 1280px JPEG로 자동으로 줄여 Google Drive 'A톡_첨부파일' 폴더에 올리고, 말풍선에 사진 미리보기가 나타납니다. 사진을 누르면 크게 보기 창이 열립니다.</div></div>
+        <div class="manual-item"><div class="manual-term">사진</div><div class="manual-desc">사진을 고르면 가로 최대 1280px JPEG로 자동으로 줄여 Google Drive 'J톡_첨부파일' 폴더에 올리고, 말풍선에 사진 미리보기가 나타납니다. 사진을 누르면 크게 보기 창이 열립니다.</div></div>
         <div class="manual-item"><div class="manual-term">동영상 · 첨부파일</div><div class="manual-desc">동영상과 첨부파일은 12MB 이하만 올릴 수 있으며, 말풍선 카드의 재생·열기·다운로드 버튼으로 엽니다.</div></div>
         <div class="manual-item"><div class="manual-term">AI 멤버 부르기 · 사람 초대</div><div class="manual-desc">AI를 부르거나 사람을 초대하면 "'방이름' 당신을 초대합니다. Pin번호: XXXXX" 형식의 초대 문구(비공개 방은 비밀번호 포함)가 입력란에 자동으로 채워집니다. 전송만 누르면 바로 보내집니다.</div></div>
         <div class="manual-item"><div class="manual-term">연락처에서 선택</div><div class="manual-desc">지원 브라우저(안드로이드 크롬 등)에서는 브라우저 연락처 선택창이 열립니다. 지원하지 않는 브라우저에서는 공유하기·문자로 보내기·링크 복사로 초대해 주세요. 주소록 전체를 가져오지 않습니다.</div></div>
@@ -1505,7 +1505,7 @@ div.room-item { cursor: pointer; }
 
       <div class="manual-section">주의사항</div>
       <div class="manual-card">
-        <div class="manual-item"><div class="manual-term">첨부파일 공개 범위</div><div class="manual-desc">사진·동영상·첨부파일은 Google Drive 'A톡_첨부파일' 폴더에 저장되고 링크를 아는 사람이면 볼 수 있게 공유됩니다. 개인정보·사생활·비밀번호가 담긴 파일은 올리지 마세요.</div></div>
+        <div class="manual-item"><div class="manual-term">첨부파일 공개 범위</div><div class="manual-desc">사진·동영상·첨부파일은 Google Drive 'J톡_첨부파일' 폴더에 저장되고 링크를 아는 사람이면 볼 수 있게 공유됩니다. 개인정보·사생활·비밀번호가 담긴 파일은 올리지 마세요.</div></div>
         <div class="manual-item"><div class="manual-term">파일 용량 제한</div><div class="manual-desc">동영상·첨부파일은 12MB 이하만 올릴 수 있습니다. 사진은 최대 가로 1280px JPEG로 자동 압축됩니다.</div></div>
         <div class="manual-item"><div class="manual-term">주인 인증 키 보안</div><div class="manual-desc">주인 인증 키는 Pickle 금고에만 보관하고 채팅·메모에 적지 마세요. 이 앱은 키를 해시로만 검증하며, 키를 가진 사람은 모든 방을 관리할 수 있습니다. 인증 키는 언제든 설정 → 내 정보에서 '주인 해제'할 수 있습니다.</div></div>
         <div class="manual-item"><div class="manual-term">API 키 미등록 안내</div><div class="manual-desc">챗GPT·클로드는 API 키가 등록되기 전까지 "챗GPT API 키가 아직 등록되지 않았어요.", "클로드 API 키가 아직 등록되지 않았어요." 안내만 표시됩니다. 제미나이는 지금 바로 동작합니다.</div></div>
@@ -1540,7 +1540,7 @@ div.room-item { cursor: pointer; }
         <button type="button" class="plus-item" id="pickVideoBtn"><span class="plus-ico">🎬</span><span>동영상</span></button>
         <button type="button" class="plus-item" id="pickFileBtn"><span class="plus-ico">📎</span><span>첨부파일</span></button>
       </div>
-      <div class="card-sub">사진은 자동으로 줄여 올려요. 동영상·첨부파일은 12MB 이하이며 Google Drive 'A톡_첨부파일'에 저장되어 링크를 아는 사람이면 볼 수 있어요. 개인정보 파일은 올리지 마세요.</div>
+      <div class="card-sub">사진은 자동으로 줄여 올려요. 동영상·첨부파일은 12MB 이하이며 Google Drive 'J톡_첨부파일'에 저장되어 링크를 아는 사람이면 볼 수 있어요. 개인정보 파일은 올리지 마세요.</div>
 
       <div class="card-title">AI 멤버 부르기</div>
       <div class="invite-ai-grid">
